@@ -1,8 +1,11 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Profile from '../components/Profile.svelte';
+import AcademicProfile from '../components/AcademicProfile.svelte';
+
+const academicPreview = import.meta.env.PROFILE_LAYOUT === 'academic';
 ---
 
 <Layout title="Zuyao Xu | 许祖耀">
-  <Profile client:load />
+  {academicPreview ? <AcademicProfile client:load /> : <Profile client:load />}
 </Layout>

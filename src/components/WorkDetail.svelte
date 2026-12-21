@@ -1,14 +1,13 @@
 <script lang="ts">
   import { language } from '$lib/stores';
-  import type { Publication } from '$lib/data';
   import type { WorkDetail } from '$lib/portfolio';
   import type { OpenSourceProject } from '$lib/projects';
-  import { publicationResources } from '$lib/publication-resources';
+  import { publicationResources, type PublicPaper } from '$lib/publication-resources';
   import { Badge } from './ui/badge';
   import { ArrowLeft, ArrowUpRight } from 'lucide-svelte';
   import Authors from './Authors.svelte';
   export let detail: WorkDetail;
-  export let publication: Publication | undefined = undefined;
+  export let publication: PublicPaper | undefined = undefined;
   export let project: OpenSourceProject | undefined = undefined;
   $: lang = $language;
   $: zh = lang === 'zh';
@@ -24,8 +23,14 @@
   <div class="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_12rem] lg:gap-14">
     <article class="min-w-0">
       <header class="border-b pb-7">
-        <div lang="en" class="mb-4 flex flex-wrap items-center gap-2"><Badge variant="secondary">{category}</Badge>{#if publication}{#each publication.venue.split(' · ') as venue}<Badge variant="outline">{venue}</Badge>{/each}{:else}{#each detail.stack ?? [] as tech}<Badge variant="outline">{tech}</Badge>{/each}{/if}</div>
-        <h1 class="text-2xl font-semibold leading-tight tracking-tight sm:text-4xl sm:leading-tight">{title}</h1>
+        <div lang="en" class="mb-4 flex flex-wrap items-center gap-2"><Badge variant="secondary">{category}</Badge>{#if publication}{#each publication.venue.split(' · ') as venue}<Badge variant="outline">{venue}</Badge>{/each}{#if publication.status === 'accepted'}<Badge variant="outline">Accepted</Badge>{/if}{:else}{#each detail.stack ?? [] as tech}<Badge variant="outline">{tech}</Badge>{/each}{/if}</div>
+        <h1 class="break-words text-2xl font-semibold leading-tight tracking-tight sm:text-4xl sm:leading-tight">
+          {#if publication}
+            <a href={publication.link} target="_blank" rel="noopener noreferrer" class="hover:underline underline-offset-4">{title}</a>
+          {:else}
+            {title}
+          {/if}
+        </h1>
         {#if publication}<p class="mt-4 text-sm leading-7 text-muted-foreground"><Authors names={publication.authors}/></p>{/if}
         <p class="mt-5 text-base leading-8 text-muted-foreground sm:text-lg">{detail.summary[lang]}</p>
         <div lang="en" class="mt-5 flex flex-wrap gap-x-5 gap-y-2">{#each links as link}<a href={link.href} target="_blank" rel="noreferrer" class="inline-flex items-center gap-1 text-sm font-medium underline underline-offset-4">{link.label}<ArrowUpRight size={13}/></a>{/each}</div>
@@ -34,7 +39,12 @@
       {#each overviewImages as img}
         <figure class="mt-8 overflow-hidden rounded-xl border">
           <a href={img.src} target="_blank" rel="noreferrer" aria-label={zh ? '打开完整图片' : 'Open full image'} class="block bg-white p-4 sm:p-6"><img src={img.src} width={img.width} height={img.height} alt={img.caption[lang]} class="max-h-[520px] w-full object-contain" fetchpriority="high"/></a>
-          <figcaption class="border-t bg-muted/30 px-4 py-3 text-xs leading-5 text-muted-foreground sm:px-6">{img.caption[lang]} <a href={img.source} target="_blank" rel="noreferrer" class="ml-1 underline underline-offset-4">{zh ? '来源' : 'Source'} ↗</a></figcaption>
+          <figcaption class="border-t bg-muted/30 px-4 py-3 text-xs leading-5 text-muted-foreground sm:px-6">
+            {img.caption[lang]}
+            <a href={img.source} target="_blank" rel="noreferrer" class="ml-1 whitespace-nowrap underline underline-offset-4">
+              {img.source === img.src ? (zh ? '查看原图' : 'Full-size figure') : (zh ? '来源' : 'Source')} ↗
+            </a>
+          </figcaption>
         </figure>
       {/each}
       <div class="mt-9 space-y-9">{#each detail.sections as section,i}<section id={`section-${i}`} class="scroll-mt-8"><h2 class="mb-3 text-lg font-semibold tracking-tight">{section.heading[lang]}</h2>{#each section.paragraphs as paragraph}<p class="text-sm leading-8 text-muted-foreground sm:text-base">{paragraph[lang]}</p>{/each}{#if section.bullets}<ul class="mt-4 list-disc space-y-2 pl-5 text-sm leading-7 text-muted-foreground">{#each section.bullets as point}<li>{point[lang]}</li>{/each}</ul>{/if}</section>{/each}</div>

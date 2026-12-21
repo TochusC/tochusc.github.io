@@ -1,6 +1,6 @@
 export interface Award {
   tier: 'national' | 'provincial' | 'school';
-  // Badge labels stay in English in both language versions.
+  featured?: boolean;
   rank: string;
   name: string;
   projectLink?: string;
@@ -21,6 +21,8 @@ export interface Publication {
 
 export interface NewsItem {
   tag: 'publication' | 'award' | 'scholarship' | 'activity';
+  highlight?: boolean;
+  badge?: string;
   date: string;
   title: string;
   titleLink?: string;
@@ -55,7 +57,6 @@ export interface ProfileData {
   };
 }
 
-// Publication metadata is maintained from publisher and arXiv records.
 export const profileData: ProfileData = {
   "name": "许祖耀",
   "introduction": "我是许祖耀，南开大学网络空间安全专业硕士研究生，师从李想老师。我的研究聚焦 DNS 与互联网基础设施安全、互联网测量，以及大语言模型与智能体安全。",
@@ -80,25 +81,11 @@ export const profileData: ProfileData = {
   },
   "publications": [
     {
-      "title": "Proof-of-Agentness: Towards Verifying Agents on the Web",
-      "authors": "Zuyao Xu, Xiang Li",
-      "venue": "arXiv",
-      "year": 2026,
-      "status": "preprint",
-      "link": "https://arxiv.org/abs/2610.35288",
-      "resources": [
-        {
-          "label": "PDF",
-          "href": "https://arxiv.org/pdf/2610.35288"
-        }
-      ]
-    },
-    {
       "title": "Ollama in the Wild: A Longitudinal Measurement of Exposed Ollama LLM Endpoints at Internet Scale",
       "authors": "Zuyao Xu, Xiang Li, Yuqi Qiu, Lu Sun",
       "venue": "ACM IMC 2026",
       "year": 2026,
-      "status": "accepted",
+      "status": "published",
       "link": "https://arxiv.org/abs/2609.07115",
       "resources": [
         {
@@ -108,6 +95,20 @@ export const profileData: ProfileData = {
         {
           "label": "DOI",
           "href": "https://doi.org/10.1145/3777912.3839823"
+        }
+      ]
+    },
+    {
+      "title": "RebirthDay Attack: Reviving DNS Cache Poisoning with the Birthday Paradox",
+      "authors": "Xiang Li, Mingming Zhang, Zuyao Xu et al.",
+      "venue": "ACM CCS 2025",
+      "year": 2025,
+      "link": "https://doi.org/10.1145/3719027.3744832",
+      "status": "published",
+      "resources": [
+        {
+          "label": "PDF",
+          "href": "https://lixiang521.com/publication/ccs25/ccs2025-rebirthday-li.pdf"
         }
       ]
     },
@@ -134,7 +135,7 @@ export const profileData: ProfileData = {
       "authors": "Xiang Li, Yuqi Qiu, Zuyao Xu, Lu Sun, Fasheng Miao, Fubin Wu, Haixin Duan, Zheli Liu",
       "venue": "ACM IMC 2026 Poster · CCF-NSS 2026 Poster",
       "year": 2026,
-      "status": "accepted",
+      "status": "poster",
       "link": "https://doi.org/10.1145/3777912.3847607",
       "resources": [
         {
@@ -144,6 +145,20 @@ export const profileData: ProfileData = {
         {
           "label": "arXiv",
           "href": "https://arxiv.org/abs/2610.38398"
+        }
+      ]
+    },
+    {
+      "title": "Proof-of-Agentness: Towards Verifying Agents on the Web",
+      "authors": "Zuyao Xu, Xiang Li",
+      "venue": "arXiv",
+      "year": 2026,
+      "status": "preprint",
+      "link": "https://arxiv.org/abs/2610.35288",
+      "resources": [
+        {
+          "label": "PDF",
+          "href": "https://arxiv.org/pdf/2610.35288"
         }
       ]
     },
@@ -160,104 +175,39 @@ export const profileData: ProfileData = {
         }
       ],
       "status": "preprint"
-    },
-    {
-      "title": "aCAPTCHA: Verifying That an Entity Is a Capable Agent via Asymmetric Hardness",
-      "authors": "Zuyao Xu, Xiang Li, Fubin Wu, Yuqi Qiu, Lu Sun, Fasheng Miao",
-      "venue": "arXiv",
-      "year": 2026,
-      "link": "https://arxiv.org/abs/2603.07116",
-      "status": "preprint",
-      "resources": [
-        {
-          "label": "PDF",
-          "href": "https://arxiv.org/pdf/2603.07116"
-        }
-      ]
-    },
-    {
-      "title": "RebirthDay Attack: Reviving DNS Cache Poisoning with the Birthday Paradox",
-      "authors": "Xiang Li, Mingming Zhang, Zuyao Xu et al.",
-      "venue": "ACM CCS 2025",
-      "year": 2025,
-      "link": "https://doi.org/10.1145/3719027.3744832",
-      "status": "published",
-      "resources": [
-        {
-          "label": "PDF",
-          "href": "https://lixiang521.com/publication/ccs25/ccs2025-rebirthday-li.pdf"
-        }
-      ]
     }
   ],
   "awards": [
     {
+      "featured": true,
       "tier": "national",
-      "rank": "Third Prize · 20th place",
-      "name": "互联网威胁分析赛道",
-      "competition": "DataCon 2025 大数据安全分析竞赛",
-      "date": "2025-11"
+      "rank": "国家奖学金",
+      "name": "本科生国家奖学金（￥10,000 · 专业 2/120）",
+      "competition": "中国石油大学（华东）",
+      "date": "2024-11"
     },
     {
+      "featured": true,
       "tier": "national",
-      "rank": "Track winner (Second Prize)",
+      "rank": "国家级一等奖",
+      "name": "基于文心大模型的第二课堂智能数据分析平台",
+      "projectLink": "https://www.bilibili.com/video/BV15MvLejEt5",
+      "competition": "中国大学生计算机设计大赛（软件应用与开发赛道）",
+      "competitionLink": "https://jsjds.blcu.edu.cn/",
+      "date": "2024-07"
+    },
+    {
+      "featured": true,
+      "tier": "national",
+      "rank": "赛道优胜 · 二等奖",
       "name": "DAF 漏洞利用挑战赛",
       "competition": "GeekCon 2025 安全极客大赛",
       "date": "2025-10"
     },
     {
-      "tier": "provincial",
-      "rank": "Second Prize",
-      "name": "网络安全实战技能竞赛",
-      "competition": "天津市滨海新区",
-      "date": "2025-09"
-    },
-    {
+      "featured": true,
       "tier": "national",
-      "rank": "Third Prize",
-      "name": "大数据安全分析竞赛",
-      "competition": "DataCon 2024",
-      "date": "2024-12"
-    },
-    {
-      "tier": "school",
-      "rank": "School Scholarship",
-      "name": "2023-2024突出成绩奖学金",
-      "competition": "中国石油大学（华东）",
-      "date": "2024-12"
-    },
-    {
-      "tier": "school",
-      "rank": "School Scholarship",
-      "name": "2023-2024卓越之星奖学金",
-      "competition": "中国石油大学（华东）",
-      "date": "2024-12"
-    },
-    {
-      "tier": "national",
-      "rank": "National Scholarship",
-      "name": "荣获国家奖学金（￥10000, 2/120）",
-      "competition": "中国石油大学（华东）",
-      "date": "2024-11"
-    },
-    {
-      "tier": "school",
-      "rank": "University Scholarship",
-      "name": "2023-2024年科技创新奖学金",
-      "competition": "中国石油大学（华东）",
-      "date": "2024-10"
-    },
-    {
-      "tier": "national",
-      "rank": "National Third Prize",
-      "name": "基于多模态分析的心理健康群防教育系统",
-      "competition": "中国高校计算机大赛-网络技术挑战赛（A1创意赛道）",
-      "competitionLink": "https://net.c4best.cn/",
-      "date": "2024-09"
-    },
-    {
-      "tier": "national",
-      "rank": "National Second Prize",
+      "rank": "国家级二等奖",
       "name": "\"通慧智教\"——有温度，有感情的个性化教学平台",
       "projectLink": "https://www.bilibili.com/video/BV1UDWzeyEBB/",
       "competition": "第13届\"中国软件杯\"大学生软件设计大赛（A5赛道）",
@@ -266,32 +216,29 @@ export const profileData: ProfileData = {
     },
     {
       "tier": "national",
-      "rank": "National First Prize",
-      "name": "基于文心大模型的第二课堂智能数据分析平台",
-      "projectLink": "https://www.bilibili.com/video/BV15MvLejEt5",
-      "competition": "中国大学生计算机设计大赛（软件应用与开发赛道）",
-      "competitionLink": "https://jsjds.blcu.edu.cn/",
-      "date": "2024-07"
+      "rank": "三等奖 · 第 20 名",
+      "name": "互联网威胁分析赛道",
+      "competition": "DataCon 2025 大数据安全分析竞赛",
+      "date": "2025-11"
     },
     {
       "tier": "national",
-      "rank": "Honorable Mention",
-      "name": "MCM Problem B：搜索潜水艇",
-      "competition": "美国大学生数学建模大赛",
-      "competitionLink": "https://www.comap.com/contests",
-      "date": "2024-05"
-    },
-    {
-      "tier": "provincial",
-      "rank": "Provincial First Prize",
-      "name": "B题多波束测线问题",
-      "competition": "全国大学生数学建模竞赛",
-      "competitionLink": "http://www.mcm.edu.cn/",
-      "date": "2023-09"
+      "rank": "三等奖",
+      "name": "大数据安全分析竞赛",
+      "competition": "DataCon 2024",
+      "date": "2024-12"
     },
     {
       "tier": "national",
-      "rank": "National Third Prize",
+      "rank": "国家级三等奖",
+      "name": "基于多模态分析的心理健康群防教育系统",
+      "competition": "中国高校计算机大赛-网络技术挑战赛（A1创意赛道）",
+      "competitionLink": "https://net.c4best.cn/",
+      "date": "2024-09"
+    },
+    {
+      "tier": "national",
+      "rank": "国家级三等奖",
       "name": "深度学习风力发电实时预测系统",
       "projectLink": "https://www.bilibili.com/video/BV1kG411d7Zr/",
       "competition": "第13届\"中国软件杯\"大学生软件设计大赛",
@@ -299,16 +246,69 @@ export const profileData: ProfileData = {
       "date": "2023-07"
     },
     {
+      "tier": "national",
+      "rank": "国际二等奖（H 奖）",
+      "name": "MCM Problem B：搜索潜水艇",
+      "competition": "美国大学生数学建模大赛",
+      "competitionLink": "https://www.comap.com/contests",
+      "date": "2024-05"
+    },
+    {
       "tier": "provincial",
-      "rank": "East China Second Prize",
+      "rank": "市级二等奖",
+      "name": "网络安全实战技能竞赛",
+      "competition": "天津市滨海新区",
+      "date": "2025-09"
+    },
+    {
+      "tier": "provincial",
+      "rank": "省级一等奖",
+      "name": "B题多波束测线问题",
+      "competition": "全国大学生数学建模竞赛",
+      "competitionLink": "http://www.mcm.edu.cn/",
+      "date": "2023-09"
+    },
+    {
+      "tier": "provincial",
+      "rank": "华东赛区二等奖",
       "name": "SDN运维管理系统",
       "competition": "中国高校计算机大赛-网络技术挑战赛（BEP-4赛道）",
       "date": "2023-06"
+    },
+    {
+      "tier": "school",
+      "rank": "校级奖学金",
+      "name": "2023-2024 突出成绩奖学金",
+      "competition": "中国石油大学（华东）",
+      "date": "2024-12"
+    },
+    {
+      "tier": "school",
+      "rank": "校级奖学金",
+      "name": "2023-2024 卓越之星奖学金",
+      "competition": "中国石油大学（华东）",
+      "date": "2024-12"
+    },
+    {
+      "tier": "school",
+      "rank": "校级奖学金",
+      "name": "2023-2024 科技创新奖学金",
+      "competition": "中国石油大学（华东）",
+      "date": "2024-10"
     }
   ],
   "news": [
     {
       "tag": "publication",
+      "highlight": true,
+      "badge": "NDSS 2027",
+      "date": "2026-12",
+      "title": "ReTrap 获 NDSS 2027 录用",
+      "description": "我们在 6 款主流 DNS 解析器上评估了不同 DNS 机制对 DNSSEC 验证开销的影响。"
+    },
+    {
+      "tag": "publication",
+      "badge": "预印本",
       "date": "2026-10-28",
       "title": "ATP 通信架构论文发布于 arXiv",
       "description": "面向 Agentic Web 的跨组织通信架构与原型评估。",
@@ -316,6 +316,7 @@ export const profileData: ProfileData = {
     },
     {
       "tag": "publication",
+      "badge": "预印本",
       "date": "2026-10-26",
       "title": "Proof-of-Agentness 发布于 arXiv",
       "description": "探索 Web 服务如何验证访问者是否为 AI 智能体。",
@@ -323,6 +324,8 @@ export const profileData: ProfileData = {
     },
     {
       "tag": "publication",
+      "highlight": true,
+      "badge": "CVE",
       "date": "2026-09-16",
       "title": "CVE-2026-19668 获 ISC 官方致谢",
       "descriptionLink": "https://kb.isc.org/docs/cve-2026-19668",
@@ -330,6 +333,7 @@ export const profileData: ProfileData = {
     },
     {
       "tag": "publication",
+      "badge": "海报",
       "date": "2026-09",
       "title": "ATP 获 IMC 2026 Poster 录用",
       "description": "智能体间认证与消息通信协议。",
@@ -337,6 +341,8 @@ export const profileData: ProfileData = {
     },
     {
       "tag": "publication",
+      "highlight": true,
+      "badge": "ACM IMC 2026",
       "date": "2026-08",
       "title": "Ollama in the Wild 获 IMC 2026 录用",
       "description": "开放 Ollama 端点的长期互联网测量。",
@@ -344,6 +350,7 @@ export const profileData: ProfileData = {
     },
     {
       "tag": "activity",
+      "badge": "IETF",
       "date": "2026-07",
       "title": "参加 IETF 126 Hackathon",
       "description": "7 月 18–19 日在维也纳参加 ATP 演示项目，围绕智能体间认证与消息通信开展实践。",
@@ -351,19 +358,22 @@ export const profileData: ProfileData = {
     },
     {
       "tag": "publication",
+      "badge": "海报",
       "date": "2026-07",
       "title": "GhostCite 与 ATP 获 CCF-NSS Poster 录用",
       "description": "围绕引用可信性与智能体通信开展研究。"
     },
     {
       "tag": "publication",
+      "badge": "IETF 草案",
       "date": "2026-06",
-      "title": "共同撰写 ATP Internet-Draft",
+      "title": "共同撰写 ATP 互联网草案",
       "description": "个人草案 draft-li-atp-02，提出基于 DNS 的服务发现、身份认证与智能体消息通信机制。",
       "descriptionLink": "https://datatracker.ietf.org/doc/draft-li-atp/02/"
     },
     {
       "tag": "publication",
+      "badge": "海报",
       "date": "2026-04",
       "title": "GhostCite 获 IEEE S&P 2026 Poster 录用",
       "description": "大语言模型时代的引用有效性分析。",
@@ -371,13 +381,17 @@ export const profileData: ProfileData = {
     },
     {
       "tag": "award",
+      "highlight": true,
+      "badge": "ACSAC 2025",
       "date": "2025-12",
       "title": "XMap 获 ACSAC 2025 成果影响力奖第二名",
-      "description": "Fast Internet-wide IPv4 and IPv6 Network Scanner。",
+      "description": "高速互联网尺度 IPv4 / IPv6 网络扫描工具。",
       "titleLink": "https://arxiv.org/abs/2602.09333"
     },
     {
       "tag": "publication",
+      "highlight": true,
+      "badge": "CVE",
       "date": "2025-10",
       "title": "CVE-2025-8677 获 ISC 官方致谢",
       "description": "BIND 9 DNSKEY 处理资源耗尽漏洞，CVSS 3.1：7.5。",
@@ -410,25 +424,11 @@ export const profileDataEn: ProfileData = {
   },
   "publications": [
     {
-      "title": "Proof-of-Agentness: Towards Verifying Agents on the Web",
-      "authors": "Zuyao Xu, Xiang Li",
-      "venue": "arXiv",
-      "year": 2026,
-      "status": "preprint",
-      "link": "https://arxiv.org/abs/2610.35288",
-      "resources": [
-        {
-          "label": "PDF",
-          "href": "https://arxiv.org/pdf/2610.35288"
-        }
-      ]
-    },
-    {
       "title": "Ollama in the Wild: A Longitudinal Measurement of Exposed Ollama LLM Endpoints at Internet Scale",
       "authors": "Zuyao Xu, Xiang Li, Yuqi Qiu, Lu Sun",
       "venue": "ACM IMC 2026",
       "year": 2026,
-      "status": "accepted",
+      "status": "published",
       "link": "https://arxiv.org/abs/2609.07115",
       "resources": [
         {
@@ -438,6 +438,20 @@ export const profileDataEn: ProfileData = {
         {
           "label": "DOI",
           "href": "https://doi.org/10.1145/3777912.3839823"
+        }
+      ]
+    },
+    {
+      "title": "RebirthDay Attack: Reviving DNS Cache Poisoning with the Birthday Paradox",
+      "authors": "Xiang Li, Mingming Zhang, Zuyao Xu et al.",
+      "venue": "ACM CCS 2025",
+      "year": 2025,
+      "link": "https://doi.org/10.1145/3719027.3744832",
+      "status": "published",
+      "resources": [
+        {
+          "label": "PDF",
+          "href": "https://lixiang521.com/publication/ccs25/ccs2025-rebirthday-li.pdf"
         }
       ]
     },
@@ -464,7 +478,7 @@ export const profileDataEn: ProfileData = {
       "authors": "Xiang Li, Yuqi Qiu, Zuyao Xu, Lu Sun, Fasheng Miao, Fubin Wu, Haixin Duan, Zheli Liu",
       "venue": "ACM IMC 2026 Poster · CCF-NSS 2026 Poster",
       "year": 2026,
-      "status": "accepted",
+      "status": "poster",
       "link": "https://doi.org/10.1145/3777912.3847607",
       "resources": [
         {
@@ -474,6 +488,20 @@ export const profileDataEn: ProfileData = {
         {
           "label": "arXiv",
           "href": "https://arxiv.org/abs/2610.38398"
+        }
+      ]
+    },
+    {
+      "title": "Proof-of-Agentness: Towards Verifying Agents on the Web",
+      "authors": "Zuyao Xu, Xiang Li",
+      "venue": "arXiv",
+      "year": 2026,
+      "status": "preprint",
+      "link": "https://arxiv.org/abs/2610.35288",
+      "resources": [
+        {
+          "label": "PDF",
+          "href": "https://arxiv.org/pdf/2610.35288"
         }
       ]
     },
@@ -490,37 +518,45 @@ export const profileDataEn: ProfileData = {
         }
       ],
       "status": "preprint"
-    },
-    {
-      "title": "aCAPTCHA: Verifying That an Entity Is a Capable Agent via Asymmetric Hardness",
-      "authors": "Zuyao Xu, Xiang Li, Fubin Wu, Yuqi Qiu, Lu Sun, Fasheng Miao",
-      "venue": "arXiv",
-      "year": 2026,
-      "link": "https://arxiv.org/abs/2603.07116",
-      "status": "preprint",
-      "resources": [
-        {
-          "label": "PDF",
-          "href": "https://arxiv.org/pdf/2603.07116"
-        }
-      ]
-    },
-    {
-      "title": "RebirthDay Attack: Reviving DNS Cache Poisoning with the Birthday Paradox",
-      "authors": "Xiang Li, Mingming Zhang, Zuyao Xu et al.",
-      "venue": "ACM CCS 2025",
-      "year": 2025,
-      "link": "https://doi.org/10.1145/3719027.3744832",
-      "status": "published",
-      "resources": [
-        {
-          "label": "PDF",
-          "href": "https://lixiang521.com/publication/ccs25/ccs2025-rebirthday-li.pdf"
-        }
-      ]
     }
   ],
   "awards": [
+    {
+      "featured": true,
+      "tier": "national",
+      "rank": "National Scholarship",
+      "name": "National Scholarship (￥10,000 · Rank 2/120)",
+      "competition": "China University of Petroleum (East China)",
+      "date": "2024-11"
+    },
+    {
+      "featured": true,
+      "tier": "national",
+      "rank": "National First Prize",
+      "name": "Second Classroom Intelligent Data Analysis Platform Based on Wenxin LLM",
+      "projectLink": "https://www.bilibili.com/video/BV15MvLejEt5",
+      "competition": "16th China Collegiate Computing Competition (Software Application)",
+      "competitionLink": "https://jsjds.blcu.edu.cn/",
+      "date": "2024-07"
+    },
+    {
+      "featured": true,
+      "tier": "national",
+      "rank": "Track winner (Second Prize)",
+      "name": "DAF Vulnerability & Exploitation Challenge",
+      "competition": "GeekCon 2025",
+      "date": "2025-10"
+    },
+    {
+      "featured": true,
+      "tier": "national",
+      "rank": "National Second Prize",
+      "name": "\"TongHui ZhiJiao\" - Personalized Teaching Platform with Temperature and Emotion",
+      "projectLink": "https://www.bilibili.com/video/BV1UDWzeyEBB/",
+      "competition": "13th \"China Software Cup\" Software Design Competition (Track A5)",
+      "competitionLink": "https://www.cnsoftbei.com/",
+      "date": "2024-08"
+    },
     {
       "tier": "national",
       "rank": "Third Prize · 20th place",
@@ -530,10 +566,35 @@ export const profileDataEn: ProfileData = {
     },
     {
       "tier": "national",
-      "rank": "Track winner (Second Prize)",
-      "name": "DAF Vulnerability & Exploitation Challenge",
-      "competition": "GeekCon 2025",
-      "date": "2025-10"
+      "rank": "Third Prize",
+      "name": "Big Data Security Analysis Competition",
+      "competition": "DataCon 2024",
+      "date": "2024-12"
+    },
+    {
+      "tier": "national",
+      "rank": "National Third Prize",
+      "name": "Mental Health Education System Based on Multi-modal Analysis",
+      "competition": "2024 China Collegiate Computing Competition - Network Technology Challenge",
+      "competitionLink": "https://net.c4best.cn/",
+      "date": "2024-09"
+    },
+    {
+      "tier": "national",
+      "rank": "National Third Prize",
+      "name": "Real-time Wind Power Prediction with Deep Learning",
+      "projectLink": "https://www.bilibili.com/video/BV1kG411d7Zr/",
+      "competition": "13th China Software Cup Software Design Competition",
+      "competitionLink": "https://www.cnsoftbei.com/",
+      "date": "2023-07"
+    },
+    {
+      "tier": "national",
+      "rank": "Honorable Mention",
+      "name": "MCM Problem B: Searching for Submarines",
+      "competition": "Mathematical Contest in Modeling",
+      "competitionLink": "https://www.comap.com/contests",
+      "date": "2024-05"
     },
     {
       "tier": "provincial",
@@ -543,11 +604,19 @@ export const profileDataEn: ProfileData = {
       "date": "2025-09"
     },
     {
-      "tier": "national",
-      "rank": "Third Prize",
-      "name": "Big Data Security Analysis Competition",
-      "competition": "DataCon 2024",
-      "date": "2024-12"
+      "tier": "provincial",
+      "rank": "Provincial First Prize",
+      "name": "Problem B: Multi-beam Sounding",
+      "competition": "National Mathematical Modeling Contest",
+      "competitionLink": "http://www.mcm.edu.cn/",
+      "date": "2023-09"
+    },
+    {
+      "tier": "provincial",
+      "rank": "East China Second Prize",
+      "name": "SDN Operations and Maintenance System",
+      "competition": "China Collegiate Computing Competition — Network Technology Challenge (BEP-4)",
+      "date": "2023-06"
     },
     {
       "tier": "school",
@@ -564,81 +633,25 @@ export const profileDataEn: ProfileData = {
       "date": "2024-12"
     },
     {
-      "tier": "national",
-      "rank": "National Scholarship",
-      "name": "Awarded National Scholarship (￥10000, 2/120)",
-      "competition": "China University of Petroleum (East China)",
-      "date": "2024-11"
-    },
-    {
       "tier": "school",
       "rank": "University Scholarship",
       "name": "2023–2024 Science and Technology Innovation Scholarship",
       "competition": "China University of Petroleum (East China)",
       "date": "2024-10"
-    },
-    {
-      "tier": "national",
-      "rank": "National Third Prize",
-      "name": "Mental Health Education System Based on Multi-modal Analysis",
-      "competition": "2024 China Collegiate Computing Competition - Network Technology Challenge",
-      "competitionLink": "https://net.c4best.cn/",
-      "date": "2024-09"
-    },
-    {
-      "tier": "national",
-      "rank": "National Second Prize",
-      "name": "\"TongHui ZhiJiao\" - Personalized Teaching Platform with Temperature and Emotion",
-      "projectLink": "https://www.bilibili.com/video/BV1UDWzeyEBB/",
-      "competition": "13th \"China Software Cup\" Software Design Competition (Track A5)",
-      "competitionLink": "https://www.cnsoftbei.com/",
-      "date": "2024-08"
-    },
-    {
-      "tier": "national",
-      "rank": "National First Prize",
-      "name": "Second Classroom Intelligent Data Analysis Platform Based on Wenxin LLM",
-      "projectLink": "https://www.bilibili.com/video/BV15MvLejEt5",
-      "competition": "16th China Collegiate Computing Competition (Software Application)",
-      "competitionLink": "https://jsjds.blcu.edu.cn/",
-      "date": "2024-07"
-    },
-    {
-      "tier": "national",
-      "rank": "Honorable Mention",
-      "name": "MCM Problem B: Searching for Submarines",
-      "competition": "Mathematical Contest in Modeling",
-      "competitionLink": "https://www.comap.com/contests",
-      "date": "2024-05"
-    },
-    {
-      "tier": "provincial",
-      "rank": "Provincial First Prize",
-      "name": "Problem B: Multi-beam Sounding",
-      "competition": "National Mathematical Modeling Contest",
-      "competitionLink": "http://www.mcm.edu.cn/",
-      "date": "2023-09"
-    },
-    {
-      "tier": "national",
-      "rank": "National Third Prize",
-      "name": "Real-time Wind Power Prediction with Deep Learning",
-      "projectLink": "https://www.bilibili.com/video/BV1kG411d7Zr/",
-      "competition": "13th China Software Cup Software Design Competition",
-      "competitionLink": "https://www.cnsoftbei.com/",
-      "date": "2023-07"
-    },
-    {
-      "tier": "provincial",
-      "rank": "East China Second Prize",
-      "name": "SDN Operations and Maintenance System",
-      "competition": "China Collegiate Computing Competition — Network Technology Challenge (BEP-4)",
-      "date": "2023-06"
     }
   ],
   "news": [
     {
       "tag": "publication",
+      "highlight": true,
+      "badge": "NDSS 2027",
+      "date": "2026-12",
+      "title": "ReTrap accepted to NDSS 2027",
+      "description": "We studied how DNS mechanisms affect the cost of DNSSEC validation across six widely used resolvers."
+    },
+    {
+      "tag": "publication",
+      "badge": "Preprint",
       "date": "2026-10-28",
       "title": "ATP communication architecture preprint on arXiv",
       "description": "Cross-organization communication architecture and prototype evaluation for the Agentic Web.",
@@ -646,6 +659,7 @@ export const profileDataEn: ProfileData = {
     },
     {
       "tag": "publication",
+      "badge": "Preprint",
       "date": "2026-10-26",
       "title": "Proof-of-Agentness preprint on arXiv",
       "description": "Investigating how Web services can obtain evidence that a client is an AI agent.",
@@ -653,6 +667,8 @@ export const profileDataEn: ProfileData = {
     },
     {
       "tag": "publication",
+      "highlight": true,
+      "badge": "CVE",
       "date": "2026-09-16",
       "title": "ISC acknowledges CVE-2026-19668 report",
       "descriptionLink": "https://kb.isc.org/docs/cve-2026-19668",
@@ -660,6 +676,7 @@ export const profileDataEn: ProfileData = {
     },
     {
       "tag": "publication",
+      "badge": "Poster",
       "date": "2026-09",
       "title": "ATP accepted to IMC 2026 Posters",
       "description": "Agent-to-agent authentication and messaging.",
@@ -667,6 +684,8 @@ export const profileDataEn: ProfileData = {
     },
     {
       "tag": "publication",
+      "highlight": true,
+      "badge": "ACM IMC 2026",
       "date": "2026-08",
       "title": "Ollama in the Wild accepted to IMC 2026",
       "description": "Longitudinal measurement of exposed Ollama endpoints.",
@@ -674,6 +693,7 @@ export const profileDataEn: ProfileData = {
     },
     {
       "tag": "activity",
+      "badge": "IETF",
       "date": "2026-07",
       "title": "Participated in IETF 126 Hackathon",
       "description": "Joined the ATP demo project in Vienna on July 18–19, exploring authentication and messaging between autonomous agents.",
@@ -681,12 +701,14 @@ export const profileDataEn: ProfileData = {
     },
     {
       "tag": "publication",
+      "badge": "Poster",
       "date": "2026-07",
       "title": "GhostCite and ATP accepted to CCF-NSS Posters",
       "description": "Research on citation validity and agent communication."
     },
     {
       "tag": "publication",
+      "badge": "IETF Draft",
       "date": "2026-06",
       "title": "Co-authored the ATP Internet-Draft",
       "description": "Individual Internet-Draft draft-li-atp-02 proposes DNS-based service discovery, authentication, and messaging for autonomous agents.",
@@ -694,6 +716,7 @@ export const profileDataEn: ProfileData = {
     },
     {
       "tag": "publication",
+      "badge": "Poster",
       "date": "2026-04",
       "title": "GhostCite accepted to IEEE S&P 2026 Posters",
       "description": "A large-scale study of citation validity in the LLM era.",
@@ -701,6 +724,8 @@ export const profileDataEn: ProfileData = {
     },
     {
       "tag": "award",
+      "highlight": true,
+      "badge": "ACSAC 2025",
       "date": "2025-12",
       "title": "XMap receives ACSAC 2025 Artifacts Impact Award, 2nd place",
       "description": "Fast Internet-wide IPv4 and IPv6 Network Scanner.",
@@ -708,6 +733,8 @@ export const profileDataEn: ProfileData = {
     },
     {
       "tag": "publication",
+      "highlight": true,
+      "badge": "CVE",
       "date": "2025-10",
       "title": "ISC acknowledges CVE-2025-8677 report",
       "description": "BIND 9 resource exhaustion through DNSKEY handling; CVSS 3.1: 7.5.",

@@ -24,15 +24,19 @@ npm run build
 npm run preview
 ```
 
-静态产物位于 `dist/`，站点地址配置为 `https://tochusc.github.io`。
+静态产物位于 `dist/`，站点地址配置为 `https://zuyaoxu.art`。
 
 ## 内容维护
+
+首页和 Research 只展示有公开原文页的论文，标题直接打开 `link` 指定的 DOI、arXiv 或其他外部论文页面。公开预印本可以列出。没有公开链接时，录用消息可在 News 里单独保留为文字。列表、条目数量、详情页和站点地图统一按公开链接筛选。
+
+未公开的论文资料保存在本机的 `drafts/research/<slug>/`，该目录由 Git 忽略。ReTrap 的条目、详情与两张图已保存在 `drafts/research/retrap/`。有公开链接后，核对作者和元数据，将 `paper.json` 中的 `publication` 补上 `link` 后加入双语论文列表，将 `detail` 加入 `paperDetails`，并按其中的 `src` 将图片放回 `public/`。构建会复制整个 `public/`，所以待公开图片也应留在草稿目录。
 
 - `src/lib/data.ts`：教育、论文、获奖、动态与联系方式。
 - `src/components/Profile.svelte`：主页结构、技术成果、学生工作及双语介绍。
 - `src/styles/global.css`：shadcn 默认黑白主题变量。
 - `src/components/ui/`：可编辑的 shadcn-svelte 组件；来源和许可证见 `SHADCN.md` 及目录内许可证。
-- `public/resume_zuyao_ch.pdf`、`public/resume_zuyao_en.pdf`：公开下载的中英文简历；页面按所选语言下载对应版本，更新简历后同步替换。
+- `public/resume_zuyao_ch.pdf`、`public/resume_zuyao_en.pdf`：中英文简历，页面按所选语言下载。旧地址 `public/resume-zh.pdf` 和 `public/resume-en.pdf` 通过相对符号链接指向这两份文件。只需更新这两份简历，构建时会在旧地址生成相同的 PDF。
 
 2026-09-12 更新：补充 IMC 2026 录用成果、GhostCite / ATP Poster、CVE-2025-8677、CNVD 证明、XMap 获奖和近期竞赛经历。论文条目标明正式论文、Poster 或预印本状态。
 
@@ -55,7 +59,7 @@ DNS 建议：根域名使用 GitHub Pages 官方 A 记录（`185.199.108.153`、
 - 首页保留紧凑概览、原有内容标签页和整页滚动。图片仅作静态展示，不提供点击跳转或放大；标题链接至论文或 GitHub 原始来源，PDF、DOI 等链接紧随标题显示。首页采用左图右文的紧凑布局，窄屏自动上下排列。
 - 顶部导航为 Home、Research、Projects、Blog。`src/components/SiteHeader.svelte` 统一导航、语言和主题；语言与主题选择在页面之间保留。
 - `src/lib/portfolio.ts` 维护论文、项目的稳定路径、双语介绍、分节内容及配图来源。原始论文元数据仍在 `src/lib/data.ts`，项目元数据在 `src/lib/projects.ts`。
-- `public/media/research/` 放论文原图；`public/media/projects/` 放公开仓库截图。图片仅作静态展示。论文原图按原比例展示，不修改数据与图例；ATP 使用论文中的正式架构图。
+- `public/media/research/` 放公开论文原图，`public/media/projects/` 放公开仓库截图。列表预览为静态图片，详情页可打开完整原图。
 - 论文作者列表仅加粗 Zuyao Xu / 许祖耀，不显示作者贡献或顺位说明。
 - `src/pages/sitemap.xml.ts` 自动包含首页、栏目、各详情页和已发布的 Blog 文章。
 
@@ -78,6 +82,8 @@ draft: true
 
 ### 图文列表与组合预览
 
-Research 和 Projects 栏目每行展示一项，桌面左图右文，手机上下排列。`WorkDetail.preview` 指向组合预览；`images` 保留各张原图和来源，预览图片不提供点击交互。首页图片也使用这些预览，采用左图右文布局。GhostCite 使用完整框架图，折线图原图保存在图片素材中；Ollama 使用 Version Turnover（Figure 5）；CAIRN 与 Proof-of-Agentness 均使用 Figure 1。ATP 的新 arXiv 版本合并到原有条目，不重复列出。
+首页、Research 和 Projects 通过 `src/components/WorkRow.svelte` 按卡片可用宽度排版。首页卡片达到 28rem 时左图右文，较窄时改为上下排，宽度不超过 16rem 时仅显示文字。独立列表在 44rem 切换到左右排版。图片按自身比例显示，预览图加载失败时尝试第一张原图。更换配图时同步更新 `src/lib/portfolio.ts` 中的尺寸及双语图注。
+
+`WorkDetail.preview` 指向组合预览，`images` 保留各张原图和来源。GhostCite 使用完整框架图，Ollama 使用 Version Turnover（Figure 5），CAIRN 与 Proof-of-Agentness 均使用 Figure 1。ATP 的新 arXiv 版本合并到原有条目。
 
 `python3 scripts/compose-previews.py` 使用 Pillow 重新生成 `public/media/previews/` 并更新对应元数据。脚本只裁去空白外边缘，按比例放入图框；不裁切坐标轴、图例或截图内容。论文预览选用同一论文中的方法与结果图，ATP 选用 arXiv 论文的架构与结果图。

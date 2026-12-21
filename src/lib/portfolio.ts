@@ -1,3 +1,6 @@
+import { profileDataEn } from './data';
+import { hasPublicPaperLink } from './publication-resources';
+
 export type Localized = { en: string; zh: string };
 export interface WorkImage { src: string; width: number; height: number; caption: Localized; source: string; sourceLabel: string; }
 export interface WorkSection { heading: Localized; paragraphs: Localized[]; bullets?: Localized[]; }
@@ -60,12 +63,6 @@ export const paperDetails: WorkDetail[] = [
             "zh": "八个语言模型在论文挑战上的总体准确率为 96.5%，平均开销为 1,647 tokens。经 IRB 批准的交互研究包含十二位人类参与者及代表性的 Bot、Agent 实现，四种分类器的平均分类准确率为 95.8%。这些是初步评估结果，并非对所有智能体识别场景的普遍保证。"
           }
         ]
-      }
-    ],
-    "extraLinks": [
-      {
-        "label": "Related work: aCAPTCHA",
-        "href": "/research/acaptcha/"
       }
     ],
     "preview": {
@@ -457,87 +454,6 @@ export const paperDetails: WorkDetail[] = [
     }
   },
   {
-    "slug": "acaptcha",
-    "match": "aCAPTCHA",
-    "summary": {
-      "en": "An entity-type verification protocol for admitting capable AI agents.",
-      "zh": "用于验证并接纳具备能力的 AI 智能体的协议。"
-    },
-    "sections": [
-      {
-        "heading": {
-          "en": "A different verification question",
-          "zh": "验证问题"
-        },
-        "paragraphs": [
-          {
-            "en": "aCAPTCHA asks whether an interacting entity is a capable AI agent. It separates entity-type verification from checking an entity’s identity, and studies humans, scripts, and agents as distinct classes.",
-            "zh": "aCAPTCHA 关注交互实体是否是具备能力的 AI 智能体，将实体类型验证与身份验证区分开来，并研究人类、脚本和智能体三个类别。"
-          }
-        ]
-      },
-      {
-        "heading": {
-          "en": "Asymmetric hardness",
-          "zh": "非对称难度"
-        },
-        "paragraphs": [
-          {
-            "en": "The protocol combines action, reasoning, and memory requirements with a time limit. Its HTTP-based challenges use differences in human and model processing time to study an agent-admission mechanism.",
-            "zh": "协议将行动、推理与记忆要求和时间限制结合起来，通过基于 HTTP 的挑战利用人类与模型处理速度的差异，研究智能体准入机制。"
-          }
-        ]
-      },
-      {
-        "heading": {
-          "en": "Evaluation scope",
-          "zh": "评估范围"
-        },
-        "paragraphs": [
-          {
-            "en": "The paper reports preliminary agent trials alongside modeled human timing. The figure distinguishes empirical agent observations from simulated human response times; it should not be read as a completed human-subject experiment.",
-            "zh": "论文报告初步智能体试验，并对人类响应时间建模。图中区分了智能体的实测数据和人类的模拟时间，不应将其理解为已完成的人类受试实验。"
-          }
-        ]
-      }
-    ],
-    "images": [
-      {
-        "src": "/media/research/acaptcha-timing.webp",
-        "width": 741,
-        "height": 504,
-        "caption": {
-          "en": "Timing separation in aCAPTCHA challenges. Agent times are empirical; human times are simulated. Figure 2, page 10.",
-          "zh": "aCAPTCHA 挑战的时间差异：智能体为实测数据，人类为模拟时间。论文第 10 页图 2。"
-        },
-        "source": "https://arxiv.org/pdf/2603.07116",
-        "sourceLabel": "Paper · Figure 2"
-      },
-      {
-        "src": "/media/research/acaptcha-threshold.webp",
-        "width": 738,
-        "height": 465,
-        "caption": {
-          "en": "Threshold sensitivity. Agent curve uses empirical data; human curves use simulation. Figure 3, page 10.",
-          "zh": "阈值敏感性：智能体曲线来自实测数据，人类曲线来自模拟。论文第 10 页图 3。"
-        },
-        "source": "https://arxiv.org/pdf/2603.07116",
-        "sourceLabel": "Paper figure"
-      }
-    ],
-    "preview": {
-      "src": "/media/previews/acaptcha.webp",
-      "width": 1200,
-      "height": 760,
-      "caption": {
-        "en": "Timing separation and threshold sensitivity. Agent data are empirical; human timings are simulated (Figures 2–3).",
-        "zh": "时间差异与阈值敏感性。智能体为实测数据，人类时间为模拟结果（图 2–3）。"
-      },
-      "source": "https://arxiv.org/pdf/2603.07116",
-      "sourceLabel": "Original figures"
-    }
-  },
-  {
     "slug": "rebirthday",
     "match": "RebirthDay Attack",
     "summary": {
@@ -609,10 +525,10 @@ export const paperDetails: WorkDetail[] = [
     "preview": {
       "src": "/media/previews/rebirthday.webp",
       "width": 1200,
-      "height": 760,
+      "height": 600,
       "caption": {
-        "en": "Birthday attack mitigation and the RebirthDay threat model (Figures 4–5).",
-        "zh": "生日攻击防护与 RebirthDay 威胁模型（图 4–5）。"
+        "en": "Threat model of the RebirthDay attack (Figure 5).",
+        "zh": "RebirthDay 攻击威胁模型（图 5）。"
       },
       "source": "https://lixiang521.com/publication/ccs25/ccs2025-rebirthday-li.pdf",
       "sourceLabel": "Original figures"
@@ -1307,5 +1223,13 @@ export const projectDetails: WorkDetail[] = [
   }
 ];
 
-export const paperDetail = (title: string) => paperDetails.find(item => item.match && title.startsWith(item.match));
+// Use the same eligibility rule for the index, static detail routes and sitemap.
+export const publicResearch = paperDetails.flatMap(detail => {
+  const metadata = detail.metadata ?? profileDataEn.publications.find(p =>
+    detail.match && p.title.startsWith(detail.match)
+  );
+  return hasPublicPaperLink(metadata) ? [{ ...detail, metadata }] : [];
+});
+
+export const paperDetail = (title: string) => publicResearch.find(item => item.metadata.title === title);
 export const projectDetail = (repo: string) => projectDetails.find(item => item.repo === repo);

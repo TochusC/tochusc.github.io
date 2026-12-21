@@ -18,8 +18,7 @@ CAPTIONS = {
     'agent-transfer-protocol': ('Cross-domain architecture from the related ATP arXiv paper (2610.38398), Figure 1.','取自相关 ATP arXiv 论文（2610.38398）的跨域架构图，图 1。'),
     'proof-of-agentness': ('Human users, AI agents, and scripted abuse on the Web (Figure 1).','Web 中的人类用户、AI 智能体与脚本滥用（图 1）。'),
     'cairn': ('Exploration over a shared FACT–INTENT DAG (Figure 1).','共享 FACT–INTENT DAG 上的探索流程（图 1）。'),
-    'acaptcha': ('Timing separation and threshold sensitivity. Agent data are empirical; human timings are simulated (Figures 2–3).','时间差异与阈值敏感性。智能体为实测数据，人类时间为模拟结果（图 2–3）。'),
-    'rebirthday': ('Birthday attack mitigation and the RebirthDay threat model (Figures 4–5).','生日攻击防护与 RebirthDay 威胁模型（图 4–5）。'),
+    'rebirthday': ('Threat model of the RebirthDay attack (Figure 5).','RebirthDay 攻击威胁模型（图 5）。'),
     'xmap': ('Architecture of XMap.','XMap 架构。'),
     'ai-teaching': ('The teaching platform and learning-progress interface.','教学平台与学习进度界面。'),
     'windpower': ('Turbine management in dark mode and forecasting tasks.','深色风机管理界面与预测任务。'),
@@ -72,12 +71,9 @@ def compose(detail, kind):
     elif slug == 'proof-of-agentness':
         canvas = Image.new('RGB',(1200,530),'#f4f4f1')
         panel(canvas,sources['poa-web-context'],(24,24,1152,482))
-    elif slug == 'acaptcha':
-        panel(canvas,sources['acaptcha-timing'],(28,130,640,500))
-        panel(canvas,sources['acaptcha-threshold'],(690,200,482,360))
     elif slug == 'rebirthday':
-        panel(canvas,sources['rebirthday-comparison'],(28,85,520,590))
-        panel(canvas,sources['rebirthday-model'],(570,205,602,350))
+        canvas = Image.new('RGB',(1200,600),'#f4f4f1')
+        panel(canvas,sources['rebirthday-model'],(24,24,1152,552))
     elif slug == 'qq-robot':
         for i,key in enumerate(['qq-robot','qq-robot-conversation','qq-robot-voice']):
             panel(canvas,sources[key],(24+i*392,28,368,704))
@@ -111,6 +107,8 @@ count = 0
 for name,kind in [('paperDetails','research'),('projectDetails','projects')]:
     start,end,details = read_collection(code,name)
     for detail in details:
+        if not detail['images']:
+            continue
         compose(detail,kind)
         count += 1
     code = code[:start]+json.dumps(details,ensure_ascii=False,indent=2)+code[end:]

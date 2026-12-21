@@ -27,3 +27,6 @@ npm-debug.log*
 # Editor
 .prettierrc
 *.code-workspace
+
+# Private research material awaiting an external paper URL
+/drafts/research/
