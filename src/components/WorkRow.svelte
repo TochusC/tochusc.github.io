@@ -48,6 +48,11 @@
     border-radius: var(--radius);
   }
   .work-art img { display: block; width: 100%; height: auto; }
+  :global(.dark) .work-art { background: hsl(var(--muted)); }
+  :global(.dark) .work-art img { opacity: .74; }
+  @media (prefers-contrast: more) {
+    :global(.dark) .work-art img { opacity: 1; }
+  }
   .expanded { gap: 0; }
   .expanded .work-art {
     align-self: stretch;

@@ -14,7 +14,16 @@ export function hasPublicPaperLink(paper?: Publication): paper is PublicPaper {
   }
 }
 
+// An explicitly announced acceptance can be listed before the paper has a public URL.
+export function isListedPaper(paper?: Publication): paper is Publication {
+  return !!paper && (
+    (paper.status === 'accepted' && paper.listOnAcceptance === true && !paper.link)
+    || hasPublicPaperLink(paper)
+  );
+}
+
 export function publicationResources(publication: Publication) {
+  if (!hasPublicPaperLink(publication)) return [];
   const resources = [...(publication.resources ?? [])];
   if (publication.link?.startsWith('https://doi.org/') && !resources.some(r => r.href === publication.link)) {
     resources.push({label:'DOI', href:publication.link});

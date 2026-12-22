@@ -2,7 +2,7 @@
 
 基于 Astro、Svelte 与 shadcn-svelte 的个人学术主页，采用默认 neutral 黑白主题，支持中文 / English、深浅色切换、论文 / 获奖 / 动态切换和简历下载。
 
-2026-09-29 界面更新：默认显示英文，右上角通过“文/A”图标切换中文正文；浏览器标签标题和顶部名称统一为 `Zuyao Xu`，Research / Awards / News / Projects 导航和徽章标签始终使用英文。会议、奖项与技术成果徽章及当前导航使用主题色强调（浅色模式为黑底白字，深色模式反转以保持对比）。多会议录用拆分为独立徽章，便于窄屏阅读。
+2026-09-29 界面更新：默认显示英文，右上角通过“文/A”图标切换中文正文；浏览器标签标题和顶部名称统一为 `Zuyao Xu`，Research / Awards / News / Projects 导航和徽章标签始终使用英文。会议、奖项与技术成果徽章及当前导航使用主题色强调（浅色模式为黑底白字，深色模式使用蓝灰底和浅蓝字）。多会议录用拆分为独立徽章，便于窄屏阅读。
 
 2026-09-29 成果更新：新增 CVE-2026-19668 的中英文成果卡片与动态（BIND 9 DNSSEC 资源耗尽，CVSS 3.1 5.3，中危），附 ISC 官方公告，注明与 Xiang Li 共同报告并获致谢；依据工作区证明记录，将原 CNVD-2025-03948296 更正为 CNNVD-2025-03948296。
 
@@ -28,13 +28,13 @@ npm run preview
 
 ## 内容维护
 
-首页和 Research 只展示有公开原文页的论文，标题直接打开 `link` 指定的 DOI、arXiv 或其他外部论文页面。公开预印本可以列出。没有公开链接时，录用消息可在 News 里单独保留为文字。列表、条目数量、详情页和站点地图统一按公开链接筛选。
+首页和 Research 默认列出有公开原文链接的论文和预印本。点击标题会在当前标签页打开 `link` 指向的外部站点，PDF 和 DOI 链接也在当前页打开。录用后经确认可提前展示的条目可设置 `status: 'accepted'` 和 `listOnAcceptance: true`，没有链接时只显示文字，不生成详情页和站点地图条目。`correspondingAuthor` 应与 `authors` 中的姓名完全一致，页面会自动标注星号。
 
-未公开的论文资料保存在本机的 `drafts/research/<slug>/`，该目录由 Git 忽略。ReTrap 的条目、详情与两张图已保存在 `drafts/research/retrap/`。有公开链接后，核对作者和元数据，将 `paper.json` 中的 `publication` 补上 `link` 后加入双语论文列表，将 `detail` 加入 `paperDetails`，并按其中的 `src` 将图片放回 `public/`。构建会复制整个 `public/`，所以待公开图片也应留在草稿目录。
+ReTrap 在中英文页面共用 `src/lib/data.ts` 中的 `retrap` 条目。原文公开后，补上 `link`，移除 `listOnAcceptance` 并核对作者和状态。详细资料与配图保存在 Git 忽略的 `drafts/research/retrap/`。确认可以公开后再用草稿详情替换 `paperDetails` 里的简短记录，按 `src` 放置配图。构建会复制整个 `public/`，待公开图片应留在草稿目录。
 
 - `src/lib/data.ts`：教育、论文、获奖、动态与联系方式。
 - `src/components/Profile.svelte`：主页结构、技术成果、学生工作及双语介绍。
-- `src/styles/global.css`：shadcn 默认黑白主题变量。
+- `src/styles/global.css`：浅色与暗色主题变量。
 - `src/components/ui/`：可编辑的 shadcn-svelte 组件；来源和许可证见 `SHADCN.md` 及目录内许可证。
 - `public/resume_zuyao_ch.pdf`、`public/resume_zuyao_en.pdf`：中英文简历，页面按所选语言下载。旧地址 `public/resume-zh.pdf` 和 `public/resume-en.pdf` 通过相对符号链接指向这两份文件。只需更新这两份简历，构建时会在旧地址生成相同的 PDF。
 

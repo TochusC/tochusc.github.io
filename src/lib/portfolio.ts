@@ -1,5 +1,5 @@
 import { profileDataEn } from './data';
-import { hasPublicPaperLink } from './publication-resources';
+import { hasPublicPaperLink, isListedPaper } from './publication-resources';
 
 export type Localized = { en: string; zh: string };
 export interface WorkImage { src: string; width: number; height: number; caption: Localized; source: string; sourceLabel: string; }
@@ -7,6 +7,16 @@ export interface WorkSection { heading: Localized; paragraphs: Localized[]; bull
 export interface WorkDetail { slug: string; match?: string; repo?: string; summary: Localized; sections: WorkSection[]; images: WorkImage[]; preview?: WorkImage; stack?: string[]; extraLinks?: {label: string; href: string}[]; versions?: {label:string; title:string; authors:string; href:string}[]; metadata?: import('./data').Publication; }
 
 export const paperDetails: WorkDetail[] = [
+  {
+    "slug": "retrap",
+    "match": "What Is Left After the Fire: The ReTrap",
+    "summary": {
+      "en": "We studied how DNS mechanisms affect the cost of DNSSEC validation across six widely used resolvers.",
+      "zh": "我们在 6 款主流 DNS 解析器上评估了不同 DNS 机制对 DNSSEC 验证开销的影响。"
+    },
+    "images": [],
+    "sections": []
+  },
   {
     "slug": "proof-of-agentness",
     "match": "Proof-of-Agentness: Towards Verifying Agents on the Web",
@@ -1223,13 +1233,17 @@ export const projectDetails: WorkDetail[] = [
   }
 ];
 
-// Use the same eligibility rule for the index, static detail routes and sitemap.
-export const publicResearch = paperDetails.flatMap(detail => {
+export const listedResearch = paperDetails.flatMap(detail => {
   const metadata = detail.metadata ?? profileDataEn.publications.find(p =>
     detail.match && p.title.startsWith(detail.match)
   );
-  return hasPublicPaperLink(metadata) ? [{ ...detail, metadata }] : [];
+  return isListedPaper(metadata) ? [{ ...detail, metadata }] : [];
 });
 
-export const paperDetail = (title: string) => publicResearch.find(item => item.metadata.title === title);
+// Only papers with a public URL get a detail route and a sitemap entry.
+export const publicResearch = listedResearch.flatMap(({ metadata, ...detail }) =>
+  hasPublicPaperLink(metadata) ? [{ ...detail, metadata }] : []
+);
+
+export const paperDetail = (title: string) => listedResearch.find(item => item.metadata.title === title);
 export const projectDetail = (repo: string) => projectDetails.find(item => item.repo === repo);

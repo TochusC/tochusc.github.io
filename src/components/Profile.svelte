@@ -12,11 +12,11 @@
   import NewsList from './NewsList.svelte';
   import ProjectList from './ProjectList.svelte';
   import { projects } from '$lib/projects';
-  import { hasPublicPaperLink } from '$lib/publication-resources';
+  import { isListedPaper } from '$lib/publication-resources';
 
   $: zh = $language === 'zh';
   $: data = getProfileData($language);
-  $: publications = data.publications.filter(hasPublicPaperLink);
+  $: publications = data.publications.filter(isListedPaper);
   let tab = 'publications';
   let sidebar: HTMLElement;
   let details: HTMLDivElement;
@@ -116,7 +116,7 @@
         </div>
       </aside>
 
-      <div bind:this={results} style={`--column-height: ${resultsHeight}px; --column-start: ${detailsStart}px`} class="profile-results min-w-0 rounded-lg border p-4 sm:p-5">
+      <div bind:this={results} style={`--column-height: ${resultsHeight}px; --column-start: ${detailsStart}px`} class="profile-results min-w-0 rounded-lg border bg-card p-4 sm:p-5">
         <Tabs.Root bind:value={tab} class="results-tabs">
           <Tabs.List class="grid h-auto w-full grid-cols-2 p-1 min-[320px]:grid-cols-4" aria-label={zh ? '主页板块' : 'Profile sections'}>
             <Tabs.Trigger value="publications" aria-selected={tab === 'publications'} class="min-w-0 gap-0.5 px-0.5 py-2 text-[11px] min-[375px]:gap-1 min-[375px]:px-1 min-[375px]:text-xs sm:text-sm">{zh ? '论文' : 'Research'}<span class="text-[10px] opacity-60 min-[375px]:text-xs">{publications.length}</span></Tabs.Trigger>
@@ -136,7 +136,7 @@
       <div bind:this={details} style={`--column-height: ${detailsHeight}px; --column-start: ${detailsStart}px`} class="profile-details mt-6 min-w-0 space-y-6 lg:mt-0" role="region" aria-label={zh ? '协议实践与漏洞成果' : 'Protocol work and vulnerabilities'}>
         <section aria-labelledby="ietf-title">
           <h2 id="ietf-title" class="section-divider mb-4 text-base font-semibold"><span class="section-divider-label"><Globe size={18} class="shrink-0" aria-hidden="true" /><span>{zh ? 'IETF 与协议实践' : 'IETF & Protocol Work'}</span></span></h2>
-          <div class="rounded-lg border p-4">
+          <div class="rounded-lg border bg-card p-4">
             <article>
               <Badge variant="outline">{zh ? 'IETF 互联网草案' : 'IETF Internet-Draft'}</Badge>
               <h3 class="mt-3 text-sm font-semibold leading-6"><a href="https://datatracker.ietf.org/doc/html/draft-li-atp-02" target="_blank" rel="noreferrer" class="hover:underline underline-offset-4">Agent Transfer Protocol<ArrowUpRight class="ml-1 inline h-4 w-4" /></a></h3>
@@ -175,7 +175,7 @@
               </Card.Content>
             </Card.Root>
             <Card.Root><Card.Header class="p-4 pb-2"><div class="mb-2"><Badge variant="outline" lang="en">CVSS 3.1 · 7.5</Badge></div><Card.Title class="text-base">CVE-2025-8677</Card.Title></Card.Header><Card.Content class="p-4 pt-0"><p class="text-sm leading-6 text-muted-foreground">{zh ? 'BIND 9 DNSKEY 处理资源耗尽漏洞。ISC 官方致谢许祖耀与李想。' : 'Resource exhaustion via malformed DNSKEY handling in BIND 9. Acknowledged by ISC alongside Xiang Li.'}</p><a class="mt-3 inline-flex items-center text-sm underline underline-offset-4" href="https://kb.isc.org/docs/cve-2025-8677" target="_blank" rel="noreferrer">{zh ? '官方公告' : 'ISC advisory'}<ArrowUpRight size={14} class="ml-1" /></a></Card.Content></Card.Root>
-            <Card.Root><Card.Header class="p-4 pb-2"><div class="mb-2"><Badge>{zh ? 'ACSAC 2025 · 第二名' : 'ACSAC 2025 · 2nd Place'}</Badge></div><Card.Title class="text-base"><a href="https://arxiv.org/abs/2602.09333" target="_blank" rel="noreferrer" class="hover:underline underline-offset-4">XMap<ArrowUpRight size={14} class="ml-1 inline" /></a></Card.Title></Card.Header><Card.Content class="p-4 pt-0"><p class="text-sm leading-6 text-muted-foreground">{zh ? '互联网尺度 IPv4 / IPv6 网络扫描工具，获网络安全技术成果影响力奖第二名。' : 'Fast Internet-wide IPv4 and IPv6 Network Scanner. Cybersecurity Artifacts Impact Award, second place.'}</p><a lang="en" class="mt-3 inline-flex items-center text-sm underline underline-offset-4" href="https://arxiv.org/pdf/2602.09333" target="_blank" rel="noreferrer" aria-label="PDF: XMap">PDF<ArrowUpRight size={14} class="ml-1" /></a></Card.Content></Card.Root>
+            <Card.Root><Card.Header class="p-4 pb-2"><div class="mb-2"><Badge>{zh ? 'ACSAC 2025 · 第二名' : 'ACSAC 2025 · 2nd Place'}</Badge></div><Card.Title class="text-base"><a href="https://arxiv.org/abs/2602.09333" rel="noreferrer" class="hover:underline underline-offset-4">XMap<ArrowUpRight size={14} class="ml-1 inline" /></a></Card.Title></Card.Header><Card.Content class="p-4 pt-0"><p class="text-sm leading-6 text-muted-foreground">{zh ? '互联网尺度 IPv4 / IPv6 网络扫描工具，获网络安全技术成果影响力奖第二名。' : 'Fast Internet-wide IPv4 and IPv6 Network Scanner. Cybersecurity Artifacts Impact Award, second place.'}</p><a lang="en" class="mt-3 inline-flex items-center text-sm underline underline-offset-4" href="https://arxiv.org/pdf/2602.09333" rel="noreferrer" aria-label="PDF: XMap">PDF<ArrowUpRight size={14} class="ml-1" /></a></Card.Content></Card.Root>
           </div>
         </section>
       </div>
@@ -183,6 +183,13 @@
 </div>
 
 <style>
+  .profile-results :global([role="tab"]) { transition-property: color, background-color; }
+  :global(.dark) .profile-results :global([role="tablist"]) { background: hsl(var(--background)); }
+  :global(.dark) .profile-results :global([role="tab"][data-state="active"]) {
+    background: hsl(var(--highlight));
+    color: hsl(var(--highlight-foreground));
+  }
+  :global(.dark) .profile-results :global([role="tab"] > span) { opacity: .9; }
   .section-divider { display: flex; align-items: center; gap: 0.75rem; }
   .section-divider::after { content: ''; height: 1px; min-width: 0.75rem; flex: 1; background: hsl(var(--border)); }
   .section-divider-label { display: flex; align-items: center; gap: 0.5rem; min-width: 0; text-align: left; }

@@ -12,11 +12,13 @@ export interface Award {
 export interface Publication {
   title: string;
   authors: string;
+  correspondingAuthor?: string;
   venue: string;
   year: number;
   link?: string;
   resources?: { label: string; href: string }[];
   status: 'published' | 'preprint' | 'accepted' | 'poster';
+  listOnAcceptance?: boolean;
 }
 
 export interface NewsItem {
@@ -57,6 +59,16 @@ export interface ProfileData {
   };
 }
 
+const retrap: Publication = {
+  title: 'What Is Left After the Fire: The ReTrap Algorithmic Complexity Attack on DNSSEC via Multiple DNS Mechanisms',
+  authors: 'Zuyao Xu, Xiang Li',
+  correspondingAuthor: 'Xiang Li',
+  venue: 'NDSS 2027',
+  year: 2027,
+  status: 'accepted',
+  listOnAcceptance: true,
+};
+
 export const profileData: ProfileData = {
   "name": "许祖耀",
   "introduction": "我是许祖耀，南开大学网络空间安全专业硕士研究生，师从李想老师。我的研究聚焦 DNS 与互联网基础设施安全、互联网测量，以及大语言模型与智能体安全。",
@@ -80,6 +92,7 @@ export const profileData: ProfileData = {
     "scholar": "https://scholar.google.com/citations?user=Q1bu9LoAAAAJ&hl=en"
   },
   "publications": [
+    retrap,
     {
       "title": "Ollama in the Wild: A Longitudinal Measurement of Exposed Ollama LLM Endpoints at Internet Scale",
       "authors": "Zuyao Xu, Xiang Li, Yuqi Qiu, Lu Sun",
@@ -423,6 +436,7 @@ export const profileDataEn: ProfileData = {
     "scholar": "https://scholar.google.com/citations?user=Q1bu9LoAAAAJ&hl=en"
   },
   "publications": [
+    retrap,
     {
       "title": "Ollama in the Wild: A Longitudinal Measurement of Exposed Ollama LLM Endpoints at Internet Scale",
       "authors": "Zuyao Xu, Xiang Li, Yuqi Qiu, Lu Sun",

@@ -13,7 +13,7 @@
         : 'text-xs leading-5 tabular-nums text-muted-foreground'}>{item.date}</time>
       <div class="min-w-0">
         <div class="flex items-start justify-between gap-2">
-          <h2 class="min-w-0 text-sm font-semibold leading-5">{#if item.titleLink}<a href={item.titleLink} target={item.titleLink.startsWith("/") ? undefined : "_blank"} rel="noreferrer" class="hover:underline underline-offset-4">{item.title}</a>{:else}{item.title}{/if}</h2>
+          <h2 class="min-w-0 text-sm font-semibold leading-5">{#if item.titleLink}<a href={item.titleLink} rel="noreferrer" class="hover:underline underline-offset-4">{item.title}</a>{:else}{item.title}{/if}</h2>
           {#if item.badge}<Badge variant={item.highlight ? 'default' : 'outline'} class="shrink-0 px-2 py-0 text-[11px] leading-5">{item.badge}</Badge>{/if}
         </div>
         <p class="mt-1 text-xs leading-5 text-muted-foreground sm:text-sm sm:leading-6">{#if item.descriptionLink}<a href={item.descriptionLink} target={item.descriptionLink.startsWith("/") ? undefined : "_blank"} rel="noreferrer" class="underline underline-offset-4">{item.description}</a>{:else}{item.description}{/if}</p>

@@ -10,12 +10,11 @@
     { key: 'blog', label: { zh: '博客', en: 'Blog' }, href: '/blog/' },
   ];
   onMount(() => {
+    dark = document.documentElement.classList.contains('dark');
     try {
-      dark = localStorage.getItem('theme') === 'dark';
       const saved = localStorage.getItem('language');
       if (saved === 'zh' || saved === 'en') language.set(saved);
     } catch {}
-    document.documentElement.classList.toggle('dark', dark);
     return language.subscribe(lang => {
       document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
       try { localStorage.setItem('language', lang); } catch {}
