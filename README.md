@@ -28,9 +28,9 @@ npm run preview
 
 ## 内容维护
 
-首页和 Research 默认列出有公开原文链接的论文和预印本。点击标题会在当前标签页打开 `link` 指向的外部站点，PDF 和 DOI 链接也在当前页打开。录用后经确认可提前展示的条目可设置 `status: 'accepted'` 和 `listOnAcceptance: true`，没有链接时只显示文字，不生成详情页和站点地图条目。`correspondingAuthor` 应与 `authors` 中的姓名完全一致，页面会自动标注星号。
+首页和 Research 默认列出有公开原文链接的论文和预印本。点击标题会在当前标签页打开 `link` 指向的外部站点，PDF 和 DOI 链接也在当前页打开。录用后经确认可提前展示的条目可设置 `status: 'accepted'` 和 `listOnAcceptance: true`。没有公开链接时，标题显示为纯文本，列表可展示已选定的配图，不生成论文详情页和站点地图条目。`correspondingAuthor` 应与 `authors` 中的姓名完全一致，页面在该姓名后加一个上标星号。
 
-ReTrap 在中英文页面共用 `src/lib/data.ts` 中的 `retrap` 条目。原文公开后，补上 `link`，移除 `listOnAcceptance` 并核对作者和状态。详细资料与配图保存在 Git 忽略的 `drafts/research/retrap/`。确认可以公开后再用草稿详情替换 `paperDetails` 里的简短记录，按 `src` 放置配图。构建会复制整个 `public/`，待公开图片应留在草稿目录。
+ReTrap 在中英文页面共用 `src/lib/data.ts` 中的 `retrap` 条目。两处列表都展示论文图 1（DNSSEC 信任链构建图）。详细资料保存在 Git 忽略的 `drafts/research/retrap/`。原文公开后，补上 `link`，移除 `listOnAcceptance` 并核对作者和状态，再根据定稿更新 `paperDetails`。构建会复制整个 `public/`，未选用的草稿资料应留在草稿目录。
 
 - `src/lib/data.ts`：教育、论文、获奖、动态与联系方式。
 - `src/components/Profile.svelte`：主页结构、技术成果、学生工作及双语介绍。
@@ -82,7 +82,7 @@ draft: true
 
 ### 图文列表与原图
 
-首页、Research 和 Projects 通过 `src/components/WorkRow.svelte` 按卡片可用宽度排版。首页卡片达到 28rem 时左图右文，较窄时改为上下排，宽度不超过 16rem 时仅显示文字。独立列表在 44rem 切换到左右排版。竖屏截图等比缩小并居中显示。
+首页、Research 和 Projects 通过 `src/components/WorkRow.svelte` 按卡片可用宽度排版。首页卡片达到 28rem 时左图右文，较窄时改为上下排，宽度不超过 14rem 时仅显示文字。独立列表在 44rem 切换到左右排版。竖屏截图等比缩小并居中显示。
 
 论文和项目在深浅两种主题下共用原图，保留原色、白色衬底和完整画面。列表优先展示 `WorkDetail.images` 的第一张原图，加载失败时才尝试 `preview`。详情页在正文前展示第一张原图，其余图片按顺序放在文后。更换配图时同步更新 `src/lib/portfolio.ts` 中的尺寸及双语图注。
 

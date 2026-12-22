@@ -14,8 +14,31 @@ export const paperDetails: WorkDetail[] = [
       "en": "We studied how DNS mechanisms affect the cost of DNSSEC validation across six widely used resolvers.",
       "zh": "我们在 6 款主流 DNS 解析器上评估了不同 DNS 机制对 DNSSEC 验证开销的影响。"
     },
-    "images": [],
-    "sections": []
+    "images": [
+      {
+        "src": "/media/research/retrap-chain-of-trust.webp",
+        "width": 2466,
+        "height": 1630,
+        "caption": {
+          "en": "Figure 1. Building the DNSSEC chain of trust from the root trust anchor to www.example.com.",
+          "zh": "图 1　从根信任锚到 www.example.com 的 DNSSEC 信任链构建过程。"
+        },
+        "source": "/media/research/retrap-chain-of-trust.webp",
+        "sourceLabel": "Paper figure"
+      }
+    ],
+    "sections": [],
+    "preview": {
+      "src": "/media/previews/retrap.webp",
+      "width": 1200,
+      "height": 820,
+      "caption": {
+        "en": "Building the DNSSEC chain of trust (Figure 1).",
+        "zh": "DNSSEC 信任链的构建（图 1）。"
+      },
+      "source": "/media/research/retrap-chain-of-trust.webp",
+      "sourceLabel": "Original figures"
+    }
   },
   {
     "slug": "proof-of-agentness",

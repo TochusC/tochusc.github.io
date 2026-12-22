@@ -13,6 +13,7 @@ PUBLIC = ROOT / 'public'
 OUTPUT = PUBLIC / 'media/previews'
 OUTPUT.mkdir(parents=True, exist_ok=True)
 CAPTIONS = {
+    'retrap': ('Building the DNSSEC chain of trust (Figure 1).','DNSSEC 信任链的构建（图 1）。'),
     'ollama-in-the-wild': ('Version turnover: daily version-share evolution (Figure 5).','版本更替：每日版本占比变化（图 5）。'),
     'ghostcite': ('The CiteVerifier framework and experimental pipeline (Figure 1).','CiteVerifier 框架与实验流程（图 1）。'),
     'agent-transfer-protocol': ('Cross-domain architecture from the related ATP arXiv paper (2610.38398), Figure 1.','取自相关 ATP arXiv 论文（2610.38398）的跨域架构图，图 1。'),
@@ -57,7 +58,10 @@ def compose(detail, kind):
     images = detail['images']
     canvas = Image.new('RGB',(1200,760),'#f4f4f1')
     sources = {Path(i['src']).stem:i['src'] for i in images}
-    if slug == 'ollama-in-the-wild':
+    if slug == 'retrap':
+        canvas = Image.new('RGB',(1200,820),'#f4f4f1')
+        panel(canvas,sources['retrap-chain-of-trust'],(24,24,1152,772))
+    elif slug == 'ollama-in-the-wild':
         canvas = Image.new('RGB',(1200,440),'#f4f4f1')
         panel(canvas,sources['ollama-version-turnover'],(24,24,1152,392))
     elif slug == 'ghostcite':

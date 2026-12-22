@@ -1,0 +1,82 @@
+---
+import Layout from './Layout.astro';
+import SiteHeader from '../components/SiteHeader.svelte';
+
+interface Props {
+  title: string;
+  description: string;
+}
+---
+<Layout {...Astro.props} showBackToTop={false}>
+  <div id="top" class="journal">
+    <div class="journal-nav"><SiteHeader active="blog" client:load /></div>
+    <slot />
+  </div>
+</Layout>
+
+<style is:global>
+  .journal {
+    --background: 45 38% 97%;
+    --foreground: 40 15% 13%;
+    --muted-foreground: 35 6% 36%;
+    --border: 40 13% 78%;
+    --ink: hsl(var(--foreground));
+    --secondary-ink: hsl(var(--muted-foreground));
+    --copy-ink: #3f3b35;
+    --rule: hsl(var(--border));
+    --rubric: #842e24;
+    --journal-font: "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Microsoft YaHei",
+      "Noto Sans CJK SC", sans-serif;
+    --gutter: clamp(1.25rem, 5vw, 4rem);
+    min-height: 100dvh;
+    background: hsl(var(--background));
+    color: var(--ink);
+  }
+  .dark .journal {
+    --background: 0 0% 6.3%;
+    --foreground: 0 0% 93.3%;
+    --muted-foreground: 0 0% 68%;
+    --border: 0 0% 27%;
+    --copy-ink: #d4d4d4;
+    --rubric: #f4f4f4;
+  }
+  .journal main {
+    max-width: 60rem;
+    width: calc(100% - 2 * var(--gutter));
+    margin-inline: auto;
+    font-family: var(--journal-font);
+    overflow-wrap: anywhere;
+  }
+  .journal :is(h1, h2, h3, [id]) { scroll-margin-top: 5rem; }
+  .journal main a:hover { color: var(--rubric); text-decoration: underline; text-underline-offset: .16em; }
+  .journal main :is(button, a):focus-visible { outline: 2px solid var(--rubric); outline-offset: 4px; }
+  .journal .endnotes {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem 0 3rem;
+    border-top: 3px double var(--ink);
+    font-size: .875rem;
+    color: var(--secondary-ink);
+  }
+
+  @media print {
+    html:has(.journal), body:has(.journal) {
+      min-height: 0;
+      color-scheme: light;
+      background: white;
+    }
+    .journal, .dark .journal {
+      --ink: black;
+      --secondary-ink: #444;
+      --copy-ink: #222;
+      --rule: #aaa;
+      --rubric: black;
+      color-scheme: light;
+      background: white;
+      min-height: 0;
+    }
+    .journal main { width: 100%; max-width: none; }
+    .journal-nav, .journal .endnotes { display: none; }
+  }
+</style>

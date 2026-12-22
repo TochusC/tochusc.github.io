@@ -71,7 +71,8 @@
     .expanded.illustrated { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
     .expanded .work-art { margin: 1.25rem 0 1.25rem 1.25rem; }
   }
-  @container (max-width: 16rem) {
+  /* A 320px phone still has 246px for a full-width figure above the title. */
+  @container (max-width: 14rem) {
     .work-row:not(.expanded) .work-art { display: none; }
   }
 </style>

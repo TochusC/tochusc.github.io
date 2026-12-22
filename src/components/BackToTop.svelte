@@ -10,8 +10,6 @@
     return () => window.removeEventListener('scroll', update);
   });
   function backToTop() {
-    const reading = document.querySelector<HTMLElement>('.entries');
-    if (reading) reading.scrollTop = 0;
     window.scrollTo({top:0, behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
   }
 </script>

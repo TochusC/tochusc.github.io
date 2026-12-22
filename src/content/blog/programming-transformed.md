@@ -7,7 +7,7 @@ date: 2026-10-23
 lang: zh
 kind: link
 externalUrl: https://www.ruanyifeng.com/blog/2026/10/weekly-issue-416.html
-source: ruanyifeng.com · 科技爱好者周刊 #416
+source: "ruanyifeng.com · 科技爱好者周刊 #416"
 author: 阮一峰 / Ruan Yifeng
 tags: [AI, Programming]
 draft: false

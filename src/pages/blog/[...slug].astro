@@ -1,26 +1,119 @@
 ---
 import { getCollection } from 'astro:content';
-import Layout from '../../layouts/Layout.astro';
-import SiteHeader from '../../components/SiteHeader.svelte';
+import BlogLayout from '../../layouts/BlogLayout.astro';
+
 export async function getStaticPaths() {
-  const posts = await getCollection('blog', ({data}) => !data.draft && !data.externalUrl);
-  return posts.map(post => ({params:{slug:post.slug},props:{post}}));
+  const posts = await getCollection('blog', ({ data }) => !data.draft && !data.externalUrl);
+  return posts.map(post => ({ params: { slug: post.slug }, props: { post } }));
 }
+
 const { post } = Astro.props;
+const { title, lang, description, date, tags } = post.data;
 const { Content, headings } = await post.render();
+const sections = headings.filter(h => h.depth === 2);
+const zh = lang === 'zh';
+const contents = zh ? '本页目录' : 'Contents';
 ---
-<Layout title={`${post.data.title} | Zuyao Xu`} description={post.data.description}>
-  <div class="mx-auto max-w-[1600px] px-5 sm:px-8"><SiteHeader active="blog" client:load/><main id="main" class="mx-auto max-w-5xl py-10 sm:py-14"><a href="/blog/" class="text-xs text-muted-foreground">← Blog</a><div class="mt-7 grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_11rem]"><article lang={post.data.lang}><header class="mb-8 border-b pb-7"><p class="text-xs text-muted-foreground"><time datetime={post.data.date.toISOString()}>{post.data.date.toISOString().slice(0,10)}</time> · {post.data.tags.join(' / ')}</p><h1 class="mt-4 text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">{post.data.title}</h1><p class="mt-4 text-sm leading-7 text-muted-foreground">{post.data.description}</p></header><div class="article-body"><Content/></div></article><aside class="hidden border-l pl-5 text-xs leading-6 text-muted-foreground lg:sticky lg:top-8 lg:block"><p class="mb-3 font-semibold">{post.data.lang === 'zh' ? '本页内容' : 'On this page'}</p><nav>{headings.filter(h => h.depth === 2).map(h=><a class="mb-2 block hover:text-foreground" href={`#${h.slug}`}>{h.text}</a>)}</nav></aside></div></main></div>
-</Layout>
+<BlogLayout title={`${title} | Zuyao Xu`} description={description}>
+  <main id="main" lang={lang}>
+    <div class="running-head">
+      <a href="/blog/">← {zh ? '返回博客' : 'Back to blog'}</a>
+      <time datetime={date.toISOString().slice(0, 10)}>
+        {date.toLocaleDateString(zh ? 'zh-CN' : 'en-GB', {
+          day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
+        })}
+      </time>
+    </div>
+
+    <div class="text-block" class:list={{ 'has-sections': sections.length }}>
+      {sections.length > 0 && (
+        <nav aria-label={contents}>
+          <p>{contents}</p>
+          <ol>
+            {sections.map(h => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
+          </ol>
+        </nav>
+      )}
+      <article>
+        <header>
+          <h1>{title}</h1>
+          {tags.length > 0 && <p class="topics">{tags.join(' · ')}</p>}
+          <p class="abstract">{description}</p>
+        </header>
+        <div class="article-body"><Content /></div>
+      </article>
+    </div>
+
+    <footer class="endnotes">
+      <a href="/blog/">← {zh ? '返回博客' : 'Back to blog'}</a>
+      <a href="#top">{zh ? '返回顶部' : 'Back to top'} ↑</a>
+    </footer>
+  </main>
+</BlogLayout>
+
 <style>
-  .article-body { font-size:1rem; line-height:1.95; overflow-wrap:anywhere; }
-  .article-body :global(h2) { margin:2rem 0 1rem; font-size:1.35rem; font-weight:600; }
-  .article-body :global(h3) { margin:1.5rem 0 .75rem; font-size:1.1rem; font-weight:600; }
-  .article-body :global(p), .article-body :global(ul), .article-body :global(ol) { margin:1rem 0; }
-  .article-body :global(ul) { list-style:disc; padding-left:1.5rem; }
-  .article-body :global(ol) { list-style:decimal; padding-left:1.5rem; }
-  .article-body :global(a) { text-decoration:underline; text-underline-offset:4px; }
-  .article-body :global(pre) { overflow-x:auto; border-radius:.5rem; padding:1.25rem; font-size:.8rem; line-height:1.7; }
-  .article-body :global(img) { max-width:100%; height:auto; border-radius:.5rem; }
-  .article-body :global(blockquote) { border-left:2px solid hsl(var(--border)); padding-left:1.25rem; color:hsl(var(--muted-foreground)); }
+  .running-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .5rem 2rem;
+    flex-wrap: wrap;
+    padding: 2rem 0 1rem;
+    border-bottom: 4px double var(--ink);
+  }
+  .running-head a { font-size: .875rem; color: var(--secondary-ink); }
+  time, .topics {
+    color: var(--rubric);
+    font-size: .9rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+  .text-block { margin: clamp(1.8rem, 4vw, 3.4rem) auto; }
+  article { max-width: 44rem; min-width: 0; margin-inline: auto; }
+  header { padding-bottom: 1.55rem; margin-bottom: 2rem; border-bottom: 1px solid var(--rule); }
+  h1 {
+    font: 600 clamp(1.7rem, 3.6vw, 2.5rem)/1.22 var(--journal-font);
+    text-wrap: balance;
+    letter-spacing: -.025em;
+  }
+  h1:lang(zh) { font-size: clamp(1.6rem, 3.45vw, 2.25rem); line-height: 1.4; letter-spacing: 0; }
+  .topics { margin-top: .75rem; }
+  .abstract { margin-top: 1rem; font-size: 1.05rem; line-height: 1.65; color: var(--secondary-ink); }
+  nav { display: none; }
+  @media (min-width: 60rem) {
+    .has-sections { display: grid; grid-template-columns: minmax(9rem, 1fr) minmax(0, 4fr); gap: 3rem; }
+    nav { display: block; position: sticky; top: 6rem; align-self: start; font-size: .96rem; }
+    nav p { font-size: .85rem; letter-spacing: .11em; text-transform: uppercase; }
+    nav ol { margin-top: .6rem; border-top: 1px solid var(--rule); padding-top: .6rem; color: var(--secondary-ink); }
+    nav li + li { margin-top: .6rem; }
+  }
+  .article-body { color: var(--copy-ink); font-size: clamp(1rem, 1.5vw, 1.075rem); line-height: 1.75; }
+  .article-body:lang(zh), .abstract:lang(zh) { line-height: 1.95; }
+  .article-body :global(h2), .article-body :global(h3) {
+    font: 600 1.4em/1.4 var(--journal-font);
+    color: var(--ink);
+    margin: 1.6em 0 .6em;
+  }
+  .article-body :global(h3) { font-size: 1.2em; }
+  .article-body :global(p), .article-body :global(ul), .article-body :global(ol) { margin-block: 1em; }
+  .article-body :global(ul) { list-style: disc; padding-left: 1.5em; }
+  .article-body :global(ol) { list-style: decimal; padding-left: 1.5em; }
+  .article-body :global(a) { text-decoration: underline; text-underline-offset: .16em; color: var(--rubric); }
+  .article-body :global(pre) { overflow-x: auto; padding: 1.2rem; line-height: 1.6; }
+  .article-body :global(code) { font-size: .83em; }
+  .article-body :global(img) { max-width: 100%; height: auto; margin: 1.5em auto; }
+  .article-body :global(blockquote) {
+    margin: 1.6em 0;
+    border-left: 2px solid var(--rubric);
+    padding-left: 1.2em;
+    color: var(--secondary-ink);
+  }
+  @media print {
+    .text-block { display: block; }
+    nav { display: none; }
+    article { max-width: none; }
+    h1 { font-size: 22pt; }
+    .article-body, .abstract { font-size: 12pt; }
+    .article-body :global(pre) { white-space: pre-wrap; overflow-wrap: anywhere; }
+  }
 </style>
