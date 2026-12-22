@@ -82,9 +82,9 @@ draft: true
 
 ### 图文列表与组合预览
 
-首页、Research 和 Projects 通过 `src/components/WorkRow.svelte` 按卡片可用宽度排版。首页卡片达到 28rem 时左图右文，较窄时改为上下排，宽度不超过 16rem 时仅显示文字。独立列表在 44rem 切换到左右排版。图片按自身比例显示，预览图加载失败时尝试第一张原图。更换配图时同步更新 `src/lib/portfolio.ts` 中的尺寸及双语图注。
+首页、Research 和 Projects 通过 `src/components/WorkRow.svelte` 按卡片可用宽度排版。首页卡片达到 28rem 时左图右文，较窄时改为上下排，宽度不超过 16rem 时仅显示文字。独立列表在 44rem 切换到左右排版。图片按自身比例显示。论文优先展示第一张原图，加载失败时使用预览图。项目优先展示合成预览，加载失败时使用第一张截图。更换配图时同步更新 `src/lib/portfolio.ts` 中的尺寸及双语图注。
 
-暗色模式下，`src/components/FigureStyles.astro` 和 `src/styles/global.css` 只改变页面上的显示。论文图使用近黑底和浅色字线，Ollama 的版本占比图单独保留彩色色带和图例。头像和项目界面保留原色，项目预览通过 `projectWindows` 隐去合成图的白色衬底。替换项目预览时，按 1200 × 760 画布核对相应的窗口范围。原图链接、浅色显示和打印不应用这些效果。
+首页、Research 和论文详情页在深浅两种主题下都保留论文原图的白底与原色。论文详情页将第一张原图放在正文前，其余图片放在文后。暗色模式仅对项目合成预览应用 `src/components/FigureStyles.astro` 中的 `projectWindows`，隐去合成图的白色衬底。替换项目预览时，按 1200 × 760 画布核对相应的窗口范围。
 
 `WorkDetail.preview` 指向组合预览，`images` 保留各张原图和来源。GhostCite 使用完整框架图，Ollama 使用 Version Turnover（Figure 5），CAIRN 与 Proof-of-Agentness 均使用 Figure 1。ATP 的新 arXiv 版本合并到原有条目。
 

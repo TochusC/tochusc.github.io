@@ -56,10 +56,10 @@
 }
 
 @layer components {
-  .dark .work-figure { background: hsl(var(--figure-background)); }
+  .dark .work-figure:not(.paper-figure) { background: hsl(var(--figure-background)); }
   @media screen {
     /* Match the clipping geometry to the fitted image, including in the wide gallery. */
-    .dark .work-figure img[src^="/media/previews/"]:not(.paper-figure) {
+    .dark .work-figure:not(.paper-figure) img[src^="/media/previews/"] {
       max-width: calc(520px * 1200 / 760);
       margin-inline: auto;
     }
@@ -70,9 +70,5 @@
     .dark img[src="/media/previews/pybicc.webp"] { clip-path: url("#windows-pybicc"); }
     .dark img[src="/media/previews/cgdms.webp"] { clip-path: url("#windows-cgdms"); }
     .dark img[src="/media/previews/ource.webp"] { clip-path: url("#windows-ource"); }
-    .dark .paper-figure { filter: url("#paper-ink"); }
-    .dark .paper-figure:is([src$="/ollama-in-the-wild.webp"], [src$="/ollama-version-turnover.webp"]) {
-      filter: url("#paper-color-bands");
-    }
   }
 }

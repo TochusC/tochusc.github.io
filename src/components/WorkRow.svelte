@@ -5,9 +5,13 @@
   export let detail: WorkDetail | undefined;
   export let expanded = false;
 
-  // If a cached preview was removed, try the original before falling back to text.
+  // Paper figures stand on their own. Project previews combine several screenshots.
   let failed: string[] = [];
-  $: image = [detail?.preview, detail?.images[0]].find(img => img && !failed.includes(img.src));
+  $: paper = !!detail && !detail.repo;
+  $: candidates = paper
+    ? [detail?.images[0], detail?.preview]
+    : [detail?.preview, detail?.images[0]];
+  $: image = candidates.find(img => img && !failed.includes(img.src));
 
   function watchImage(node: HTMLImageElement) {
     const onError = () => {
@@ -24,8 +28,8 @@
 <div class="work-container">
   <div class="work-row" class:expanded class:illustrated={!!image}>
     {#if image}
-      <div class="work-art">
-        <img class:paper-figure={!detail?.repo} src={image.src} width={image.width} height={image.height}
+      <div class="work-art" class:paper-figure={paper}>
+        <img src={image.src} width={image.width} height={image.height}
           alt={image.caption[$language]} loading="lazy" decoding="async" use:watchImage />
       </div>
     {/if}
@@ -48,7 +52,8 @@
     border-radius: var(--radius);
   }
   .work-art img { display: block; width: 100%; height: auto; }
-  :global(.dark) .work-art { background: hsl(var(--figure-background)); }
+  .paper-figure { background: white; padding: clamp(.375rem, 1.25cqi, .75rem); }
+  :global(.dark) .work-art:not(.paper-figure) { background: hsl(var(--figure-background)); }
   .expanded { gap: 0; }
   .expanded .work-art {
     align-self: stretch;
@@ -65,6 +70,13 @@
   @container (min-width: 44rem) {
     .expanded.illustrated { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
     .expanded .work-art { border-bottom: 0; border-right: 1px solid hsl(var(--border)); }
+    /* Keep a wide figure's white background at the height of the figure. */
+    .expanded .paper-figure {
+      align-self: center;
+      margin: 1.25rem 0 1.25rem 1.25rem;
+      border: 1px solid hsl(var(--border));
+      border-radius: var(--radius);
+    }
   }
   @container (max-width: 16rem) {
     .work-row:not(.expanded) .work-art { display: none; }
