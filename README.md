@@ -80,12 +80,12 @@ draft: true
 
 正文使用 Markdown。图片放在 `public/media/blog/`，以 `/media/blog/文件名` 引用。准备好后将 `draft` 改为 `false`；运行本地预览检查，再推送 GitHub 发布。中英文文章可分别保存为独立文件。
 
-### 图文列表与组合预览
+### 图文列表与原图
 
-首页、Research 和 Projects 通过 `src/components/WorkRow.svelte` 按卡片可用宽度排版。首页卡片达到 28rem 时左图右文，较窄时改为上下排，宽度不超过 16rem 时仅显示文字。独立列表在 44rem 切换到左右排版。图片按自身比例显示。论文优先展示第一张原图，加载失败时使用预览图。项目优先展示合成预览，加载失败时使用第一张截图。更换配图时同步更新 `src/lib/portfolio.ts` 中的尺寸及双语图注。
+首页、Research 和 Projects 通过 `src/components/WorkRow.svelte` 按卡片可用宽度排版。首页卡片达到 28rem 时左图右文，较窄时改为上下排，宽度不超过 16rem 时仅显示文字。独立列表在 44rem 切换到左右排版。竖屏截图等比缩小并居中显示。
 
-首页、Research 和论文详情页在深浅两种主题下都保留论文原图的白底与原色。论文详情页将第一张原图放在正文前，其余图片放在文后。暗色模式仅对项目合成预览应用 `src/components/FigureStyles.astro` 中的 `projectWindows`，隐去合成图的白色衬底。替换项目预览时，按 1200 × 760 画布核对相应的窗口范围。
+论文和项目在深浅两种主题下共用原图，保留原色、白色衬底和完整画面。列表优先展示 `WorkDetail.images` 的第一张原图，加载失败时才尝试 `preview`。详情页在正文前展示第一张原图，其余图片按顺序放在文后。更换配图时同步更新 `src/lib/portfolio.ts` 中的尺寸及双语图注。
 
-`WorkDetail.preview` 指向组合预览，`images` 保留各张原图和来源。GhostCite 使用完整框架图，Ollama 使用 Version Turnover（Figure 5），CAIRN 与 Proof-of-Agentness 均使用 Figure 1。ATP 的新 arXiv 版本合并到原有条目。
+GhostCite 使用完整框架图，Ollama 使用 Version Turnover（Figure 5），CAIRN 与 Proof-of-Agentness 均使用 Figure 1。ATP 的新 arXiv 版本合并到原有条目。
 
-`python3 scripts/compose-previews.py` 使用 Pillow 重新生成 `public/media/previews/` 并更新对应元数据。脚本只裁去空白外边缘，按比例放入图框；不裁切坐标轴、图例或截图内容。论文预览选用同一论文中的方法与结果图，ATP 选用 arXiv 论文的架构与结果图。
+`python3 scripts/compose-previews.py` 使用 Pillow 重新生成 `public/media/previews/` 并更新对应元数据。这些备用预览按比例放入图框，原图文件不受影响。论文预览选用同一论文中的方法与结果图，ATP 选用 arXiv 论文的架构与结果图。
