@@ -9,7 +9,7 @@
   export let expanded = false;
 </script>
 
-<div class="flex items-start justify-between gap-3 {expanded ? 'mb-4' : 'mb-1.5'}">
+<div class="flex items-start justify-between gap-3 {expanded ? 'mb-3.5' : 'mb-1.5'}">
   <div class="flex flex-wrap items-center gap-1.5">
     {#each paper.venue.split(' · ') as venue, index}
       <Badge lang="en" variant={index === 0 && (paper.status === 'published' || paper.status === 'accepted')
@@ -21,9 +21,9 @@
   </div>
   <slot name="number" />
 </div>
-<div class={expanded ? 'leading-7' : 'leading-6'}>
-  <h2 lang="en" class="font-semibold tracking-tight {expanded ? 'text-lg sm:text-xl' : 'text-sm'}"
-    class:inline={!!paper.link} class:text-balance={!paper.link} class:leading-6={!paper.link && !expanded}>
+<div class="text-balance {expanded ? 'leading-7' : 'leading-[1.375rem] sm:leading-6'}">
+  <h2 lang="en" class="font-semibold tracking-tight {expanded ? 'text-lg sm:text-xl' : 'text-sm leading-[inherit]'}"
+    class:inline={!!paper.link}>
     {#if paper.link}
       <a href={paper.link} rel="noreferrer" class="hover:underline underline-offset-4">{paper.title}</a>
     {:else}
@@ -37,6 +37,6 @@
     class="ml-2 inline-block whitespace-nowrap text-xs text-muted-foreground underline underline-offset-4 hover:text-foreground dark:text-neutral-300 dark:hover:text-foreground"
   >[{resource.label}]</a>{/each}
 </div>
-<p class="text-xs text-muted-foreground {expanded ? 'mt-3 leading-6' : 'mt-1.5 leading-5'}">
+<p class="text-xs text-muted-foreground {expanded ? 'mt-2.5 leading-6' : 'mt-1.5 leading-5'}">
   <Authors names={paper.authors} correspondingAuthor={paper.correspondingAuthor} />
 </p>

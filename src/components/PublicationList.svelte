@@ -10,7 +10,7 @@
 <div class="divide-y">
   {#each publications as paper}
     {@const detail = paperDetail(paper.title)}
-    <article class="py-3.5 first:pt-0 last:pb-0">
+    <article class="py-2.5 first:pt-0 last:pb-0">
       <WorkRow {detail}>
         <PublicationEntry {paper} />
         {#if detail && !detail.preview && !detail.images.length}

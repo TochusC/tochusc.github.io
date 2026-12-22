@@ -24,12 +24,9 @@
 <div class="work-container" class:paper={!!detail?.metadata}>
   <div class="work-row" class:expanded class:illustrated={!!image}>
     {#if image}
-      <div class="media-slot">
-        <div class="work-art" class:portrait={image.height > image.width}
-          style:--ratio={image.width / image.height}>
-          <img src={image.src} width={image.width} height={image.height}
-            alt={image.caption[$language]} loading="lazy" decoding="async" use:watchImage />
-        </div>
+      <div class="work-art" class:portrait={image.height > image.width}>
+        <img src={image.src} width={image.width} height={image.height}
+          alt={image.caption[$language]} loading="lazy" decoding="async" use:watchImage />
       </div>
     {/if}
     <div class="work-copy"><slot /></div>
@@ -45,28 +42,25 @@
     grid-template-columns: minmax(0, 1fr);
     align-items: center;
     gap: clamp(.875rem, 2.5cqi, 1.125rem);
-    --columns: clamp(9rem, 32%, 14rem) minmax(0, 1fr);
   }
-  .expanded { gap: 0; --columns: minmax(0, 2fr) minmax(0, 3fr); }
+  .expanded { gap: 0; }
   .work-copy { min-width: 0; overflow-wrap: anywhere; }
-  .media-slot { display: contents; }
   .work-art {
-    --inset: clamp(.375rem, 1.25cqi, .75rem);
     display: grid;
     align-items: center;
     min-width: 0;
     overflow: hidden;
     background: white;
-    padding: var(--inset);
+    padding: clamp(.375rem, 1.25cqi, .75rem);
     border: 1px solid hsl(var(--border));
     border-radius: var(--radius);
   }
   .work-art img { display: block; width: 100%; height: auto; }
-  .portrait { justify-self: center; }
-  .portrait img { width: auto; max-height: 19rem; }
+  .work-container:not(.paper) .portrait { justify-self: center; }
+  .work-container:not(.paper) .portrait img { width: auto; max-height: 19rem; }
 
   @container project (min-width: 28rem) {
-    .illustrated:not(.expanded) { grid-template-columns: var(--columns); }
+    .illustrated:not(.expanded) { grid-template-columns: clamp(9rem, 32%, 14rem) minmax(0, 1fr); }
     .work-row:not(.expanded) .portrait img { max-height: 10rem; }
   }
   @container project (width < 44rem) {
@@ -78,34 +72,23 @@
     .expanded .portrait { margin-top: 1.25rem; }
   }
   @container project (min-width: 44rem) {
-    .expanded.illustrated { grid-template-columns: var(--columns); }
+    .expanded.illustrated { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
     .expanded .work-art { margin: 1.25rem 0 1.25rem 1.25rem; }
   }
 
-  /* Reserve the final figure size even before the lazy image has loaded. */
-  .paper .expanded { --image-height: 13rem; }
-  .paper .media-slot { grid-template-columns: minmax(0, 1fr); align-self: stretch; place-items: center; }
-  .paper .work-art {
-    --frame: calc(2 * var(--inset) + 2px);
-    width: min(100%, var(--image-height, 10rem) * var(--ratio) + var(--frame));
-    justify-self: center;
-  }
-  /* In two columns, only the text sets the row height. */
+  /* All papers share one figure width. The image dimensions reserve its natural height. */
+  .paper .work-row { gap: clamp(.75rem, 2.5cqi, 1rem); }
+  .paper .work-art { width: min(100%, 18rem); justify-self: center; padding: .25rem; }
+  .paper .expanded { padding: 1rem; gap: clamp(.875rem, 2.1cqi, 1.5rem); }
+  .paper .expanded .work-art { width: min(100%, 22rem); padding: .375rem; }
   @container paper (min-width: 26rem) {
-    .illustrated:not(.expanded) { grid-template-columns: var(--columns); }
-    .work-row:not(.expanded) .media-slot { display: grid; container: figure / size; }
-  }
-  @container paper (width < 36rem) {
-    .expanded .media-slot { display: grid; margin: 1.25rem 1.25rem 0; }
+    .illustrated:not(.expanded) { grid-template-columns: clamp(8.5rem, 29%, 11rem) minmax(0, 1fr); }
   }
   @container paper (min-width: 36rem) {
-    .expanded.illustrated { grid-template-columns: var(--columns); }
-    .expanded .media-slot { display: grid; container: figure / size; margin: 1.25rem 0 1.25rem 1.25rem; }
-  }
-  @container figure (height > 0px) {
-    .work-art { --image-height: calc(100cqh - var(--frame)); }
+    .paper .expanded { padding-inline: 1.25rem; }
+    .expanded.illustrated { grid-template-columns: clamp(12rem, 32%, 20rem) minmax(0, 1fr); }
   }
   @container (max-width: 14rem) {
-    .work-row:not(.expanded) .media-slot { display: none; }
+    .work-row:not(.expanded) .work-art { display: none; }
   }
 </style>

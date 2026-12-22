@@ -12,7 +12,7 @@
 </script>
 <main id="main" class="mx-auto max-w-6xl py-10 sm:py-14">
   <header class="mb-9 border-b pb-7"><p lang="en" class="mb-3 text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">Selected work</p><div class="flex flex-wrap items-center gap-4"><h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">{kind === 'research' ? (zh ? '学术研究' : 'Research') : (zh ? '开源项目' : 'Projects')}</h1><span lang="en" class="inline-flex items-center gap-2.5 rounded-full border bg-muted/40 px-3.5 py-1.5 text-xs font-medium"><span class="text-base font-semibold tabular-nums">{details.length}</span><span class="text-muted-foreground">{kind === 'research' ? 'Research works' : 'Projects'}</span></span></div><p class="mt-4 max-w-2xl text-sm leading-7 text-muted-foreground">{kind === 'research' ? (zh ? '论文、研究问题与方法。' : 'Papers, research questions, and methods.') : (zh ? '从智能教学到编译器与系统内核，记录项目的设计、实现和真实界面。' : 'From teaching assistants to compilers and kernels: the design, implementation, and interfaces behind each project.')}</p></header>
-  <div class="space-y-5">
+  <div class={kind === 'research' ? 'space-y-4' : 'space-y-5'}>
     {#each details as detail, index}
       {@const publication = detail.metadata}
       {@const project = projects.find(p => p.repo === detail.repo)}
@@ -20,7 +20,7 @@
       {@const label = `${zh ? '条目' : 'Item'} ${index + 1}`}
       <article class="overflow-hidden rounded-xl border bg-card">
         <WorkRow {detail} expanded>
-          <div class="flex min-w-0 flex-col justify-center p-5 sm:p-6 lg:p-7">
+          <div class="flex min-w-0 flex-col justify-center {kind === 'projects' ? 'p-5 sm:p-6 lg:p-7' : ''}">
             {#if kind === 'research' && publication}
               <PublicationEntry paper={publication} expanded>
                 <span slot="number" class={numberClass} aria-label={label}>{number}</span>
@@ -40,7 +40,7 @@
                 >[GitHub]</a>
               </div>
             {/if}
-            <p class="mt-3 text-sm leading-7 text-muted-foreground">{detail.summary[$language]}</p>
+            <p class="text-sm text-muted-foreground {kind === 'research' ? 'mt-2.5 leading-6' : 'mt-3 leading-7'}">{detail.summary[$language]}</p>
           </div>
         </WorkRow>
       </article>
