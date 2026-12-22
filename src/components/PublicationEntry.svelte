@@ -34,7 +34,7 @@
     rel="noreferrer"
     lang="en"
     aria-label={`${resource.label}: ${paper.title}`}
-    class="ml-2 inline-block whitespace-nowrap text-xs text-muted-foreground underline underline-offset-4 hover:text-foreground dark:text-sky-200 dark:hover:text-sky-100"
+    class="ml-2 inline-block whitespace-nowrap text-xs text-muted-foreground underline underline-offset-4 hover:text-foreground dark:text-neutral-300 dark:hover:text-foreground"
   >[{resource.label}]</a>{/each}
 </div>
 <p class="text-xs text-muted-foreground [container-type:inline-size] {expanded ? 'mt-3 leading-6' : 'mt-1.5 leading-5'}">

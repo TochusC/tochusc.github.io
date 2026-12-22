@@ -25,7 +25,7 @@
   <div class="work-row" class:expanded class:illustrated={!!image}>
     {#if image}
       <div class="work-art">
-        <img src={image.src} width={image.width} height={image.height}
+        <img class:paper-figure={!detail?.repo} src={image.src} width={image.width} height={image.height}
           alt={image.caption[$language]} loading="lazy" decoding="async" use:watchImage />
       </div>
     {/if}
@@ -48,11 +48,7 @@
     border-radius: var(--radius);
   }
   .work-art img { display: block; width: 100%; height: auto; }
-  :global(.dark) .work-art { background: hsl(var(--muted)); }
-  :global(.dark) .work-art img { opacity: .74; }
-  @media (prefers-contrast: more) {
-    :global(.dark) .work-art img { opacity: 1; }
-  }
+  :global(.dark) .work-art { background: hsl(var(--figure-background)); }
   .expanded { gap: 0; }
   .expanded .work-art {
     align-self: stretch;

@@ -2,7 +2,7 @@
 
 基于 Astro、Svelte 与 shadcn-svelte 的个人学术主页，采用默认 neutral 黑白主题，支持中文 / English、深浅色切换、论文 / 获奖 / 动态切换和简历下载。
 
-2026-09-29 界面更新：默认显示英文，右上角通过“文/A”图标切换中文正文；浏览器标签标题和顶部名称统一为 `Zuyao Xu`，Research / Awards / News / Projects 导航和徽章标签始终使用英文。会议、奖项与技术成果徽章及当前导航使用主题色强调（浅色模式为黑底白字，深色模式使用蓝灰底和浅蓝字）。多会议录用拆分为独立徽章，便于窄屏阅读。
+2026-09-29 界面更新：默认显示英文，右上角通过“文/A”图标切换中文正文；浏览器标签标题和顶部名称统一为 `Zuyao Xu`，Research / Awards / News / Projects 导航和徽章标签始终使用英文。会议、奖项与技术成果徽章及当前导航使用主题色强调（浅色模式为黑底白字，深色模式使用中性灰底和近白色文字）。多会议录用拆分为独立徽章，便于窄屏阅读。
 
 2026-09-29 成果更新：新增 CVE-2026-19668 的中英文成果卡片与动态（BIND 9 DNSSEC 资源耗尽，CVSS 3.1 5.3，中危），附 ISC 官方公告，注明与 Xiang Li 共同报告并获致谢；依据工作区证明记录，将原 CNVD-2025-03948296 更正为 CNNVD-2025-03948296。
 
@@ -83,6 +83,8 @@ draft: true
 ### 图文列表与组合预览
 
 首页、Research 和 Projects 通过 `src/components/WorkRow.svelte` 按卡片可用宽度排版。首页卡片达到 28rem 时左图右文，较窄时改为上下排，宽度不超过 16rem 时仅显示文字。独立列表在 44rem 切换到左右排版。图片按自身比例显示，预览图加载失败时尝试第一张原图。更换配图时同步更新 `src/lib/portfolio.ts` 中的尺寸及双语图注。
+
+暗色模式下，`src/components/FigureStyles.astro` 和 `src/styles/global.css` 只改变页面上的显示。论文图使用近黑底和浅色字线，Ollama 的版本占比图单独保留彩色色带和图例。头像和项目界面保留原色，项目预览通过 `projectWindows` 隐去合成图的白色衬底。替换项目预览时，按 1200 × 760 画布核对相应的窗口范围。原图链接、浅色显示和打印不应用这些效果。
 
 `WorkDetail.preview` 指向组合预览，`images` 保留各张原图和来源。GhostCite 使用完整框架图，Ollama 使用 Version Turnover（Figure 5），CAIRN 与 Proof-of-Agentness 均使用 Figure 1。ATP 的新 arXiv 版本合并到原有条目。
 

@@ -1,0 +1,62 @@
+---
+// The gallery composites use a 1200 × 760 canvas. Retain the screenshot
+// rectangles, excluding the light mat and the cutout for the inset window.
+const projectWindows = {
+  'ai-teaching': 'M46 66H1050V404H642V608H46Z M660 435h494v266H660Z',
+  windpower: 'M46 77h574v606H46Z M681 148h469v464H681Z',
+  'qq-robot': 'M44 46h328v668H44Z M434 46h332v668H434Z M826 46h331v668H826Z',
+  'ros2-yolov8': 'M46 58h1108v643H46Z',
+  pybicc: 'M147 46H948V404H642V628H147Z M719 422h375v292H719Z',
+  cgdms: 'M46 63H1050V404H642V611H46Z M660 431h494v273H660Z',
+  ource: 'M175 46H921V404H642V628H175Z M718 422h378v292H718Z',
+};
+---
+<!-- Only illustrations on the page use these filters. Full-size links keep the source figures. -->
+<svg width="0" height="0" class="absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- Reverse the neutral component, adding the same offset to R, G and B.
+         Keep the color differences so red annotations and blue arrows stay distinct. -->
+    <filter id="paper-ink" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+      <feColorMatrix values="
+          .34 -.66 -.66 0 .996
+         -.66  .34 -.66 0 .996
+         -.66 -.66  .34 0 .996
+           0    0    0  1  0"/>
+      <feComponentTransfer>
+        <feFuncR type="gamma" amplitude=".97" exponent=".8"/>
+        <feFuncG type="gamma" amplitude=".97" exponent=".8"/>
+        <feFuncB type="gamma" amplitude=".97" exponent=".8"/>
+      </feComponentTransfer>
+    </filter>
+
+    <!-- The stacked area chart also encodes data with pale fills.
+         Keep those pixels and their labels intact, adapting only the surrounding paper. -->
+    <filter id="paper-color-bands" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+      <feColorMatrix in="SourceGraphic" result="ink" values="
+          .36 -.64 -.64 0 .96
+         -.64  .36 -.64 0 .96
+         -.64 -.64  .36 0 .96
+           0    0    0  1  0"/>
+      <!-- Clamped channel differences sum to max(R,G,B) - min(R,G,B). -->
+      <feColorMatrix in="SourceGraphic" values="
+         1 -1  0 0 0
+         0  1 -1 0 0
+        -1  0  1 0 0
+         0  0  0 1 0"/>
+      <feColorMatrix values="
+         0  0  0 0 0
+         0  0  0 0 0
+         0  0  0 0 0
+        11 11 11 0 -.38"/>
+      <feMorphology operator="dilate" radius="1.45"/>
+      <feMorphology operator="erode" radius="1.45" result="colorMask"/>
+      <feComposite in="SourceGraphic" in2="colorMask" operator="in" result="bands"/>
+      <feComposite in="bands" in2="ink" operator="over"/>
+    </filter>
+    {Object.entries(projectWindows).map(([slug, d]) => (
+      <clipPath id={`windows-${slug}`} clipPathUnits="objectBoundingBox">
+        <path transform={`scale(${1 / 1200} ${1 / 760})`} d={d} />
+      </clipPath>
+    ))}
+  </defs>
+</svg>

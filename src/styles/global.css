@@ -27,25 +27,26 @@
   }
   .dark {
     color-scheme: dark;
-    --background: 220 21% 8%;
-    --foreground: 214 24% 93%;
-    --card: 220 17% 12%;
+    --background: 0 0% 6.3%;
+    --foreground: 0 0% 93.3%;
+    --card: 0 0% 10.6%;
     --card-foreground: var(--foreground);
-    --popover: 220 16% 15%;
+    --popover: 0 0% 14%;
     --popover-foreground: var(--foreground);
-    --primary: 210 45% 86%;
-    --primary-foreground: 221 28% 14%;
-    --secondary: 217 15% 20%;
-    --secondary-foreground: 214 22% 87%;
-    --muted: 216 15% 17%;
-    --muted-foreground: 215 15% 72%;
-    --accent: 216 18% 22%;
+    --primary: 0 0% 89%;
+    --primary-foreground: 0 0% 9%;
+    --secondary: 0 0% 17.5%;
+    --secondary-foreground: 0 0% 87%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 67.8%;
+    --accent: 0 0% 20%;
     --accent-foreground: var(--foreground);
-    --border: 217 14% 22%;
-    --input: 217 15% 29%;
-    --ring: 210 82% 75%;
-    --highlight: 212 34% 23%;
-    --highlight-foreground: 208 83% 83%;
+    --border: 0 0% 21.6%;
+    --input: 0 0% 30%;
+    --ring: 0 0% 82%;
+    --highlight: 0 0% 20.4%;
+    --highlight-foreground: 0 0% 95.3%;
+    --figure-background: 0 0% 3.9%;
   }
   * { @apply border-border; }
   body { @apply bg-background text-foreground antialiased; }
@@ -55,9 +56,23 @@
 }
 
 @layer components {
-  .dark .work-figure { background: hsl(var(--muted)); }
-  .dark .work-figure img { filter: brightness(.86); }
-  @media (prefers-contrast: more) {
-    .dark .work-figure img { filter: none; }
+  .dark .work-figure { background: hsl(var(--figure-background)); }
+  @media screen {
+    /* Match the clipping geometry to the fitted image, including in the wide gallery. */
+    .dark .work-figure img[src^="/media/previews/"]:not(.paper-figure) {
+      max-width: calc(520px * 1200 / 760);
+      margin-inline: auto;
+    }
+    .dark img[src="/media/previews/ai-teaching.webp"] { clip-path: url("#windows-ai-teaching"); }
+    .dark img[src="/media/previews/windpower.webp"] { clip-path: url("#windows-windpower"); }
+    .dark img[src="/media/previews/qq-robot.webp"] { clip-path: url("#windows-qq-robot"); }
+    .dark img[src="/media/previews/ros2-yolov8.webp"] { clip-path: url("#windows-ros2-yolov8"); }
+    .dark img[src="/media/previews/pybicc.webp"] { clip-path: url("#windows-pybicc"); }
+    .dark img[src="/media/previews/cgdms.webp"] { clip-path: url("#windows-cgdms"); }
+    .dark img[src="/media/previews/ource.webp"] { clip-path: url("#windows-ource"); }
+    .dark .paper-figure { filter: url("#paper-ink"); }
+    .dark .paper-figure:is([src$="/ollama-in-the-wild.webp"], [src$="/ollama-version-turnover.webp"]) {
+      filter: url("#paper-color-bands");
+    }
   }
 }
