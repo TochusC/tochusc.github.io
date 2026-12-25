@@ -194,6 +194,15 @@ export const profileData: ProfileData = {
     {
       "featured": true,
       "tier": "national",
+      "rank": "赛道亚军（一等奖）",
+      "name": "智能化漏洞环境复现专项赛",
+      "competition": "DataCon 2026 大数据安全分析竞赛",
+      "competitionLink": "https://mp.weixin.qq.com/s/HueWsGVuJwdnwF_EDDoo7w",
+      "date": "2026-12"
+    },
+    {
+      "featured": true,
+      "tier": "national",
       "rank": "国家奖学金",
       "name": "本科生国家奖学金（￥10,000 · 专业 2/120）",
       "competition": "中国石油大学（华东）",
@@ -311,6 +320,15 @@ export const profileData: ProfileData = {
     }
   ],
   "news": [
+    {
+      "tag": "award",
+      "highlight": true,
+      "badge": "一等奖",
+      "date": "2026-12",
+      "title": "DataCon 2026 智能化漏洞环境复现专项赛亚军",
+      "description": "我们构建了多智能体调度系统，并行处理多道赛题，在隔离容器中自动验证漏洞复现结果。",
+      "titleLink": "https://mp.weixin.qq.com/s/HueWsGVuJwdnwF_EDDoo7w"
+    },
     {
       "tag": "publication",
       "highlight": true,
@@ -538,6 +556,15 @@ export const profileDataEn: ProfileData = {
     {
       "featured": true,
       "tier": "national",
+      "rank": "Track Runner-up (First Prize)",
+      "name": "AI-Assisted Vulnerability Reproduction Challenge",
+      "competition": "DataCon 2026",
+      "competitionLink": "https://mp.weixin.qq.com/s/HueWsGVuJwdnwF_EDDoo7w",
+      "date": "2026-12"
+    },
+    {
+      "featured": true,
+      "tier": "national",
       "rank": "National Scholarship",
       "name": "National Scholarship (￥10,000 · Rank 2/120)",
       "competition": "China University of Petroleum (East China)",
@@ -655,6 +682,15 @@ export const profileDataEn: ProfileData = {
     }
   ],
   "news": [
+    {
+      "tag": "award",
+      "highlight": true,
+      "badge": "First Prize",
+      "date": "2026-12",
+      "title": "Runner-up in the DataCon 2026 Vulnerability Reproduction Challenge",
+      "description": "We built a multi-agent scheduler to run tasks in parallel and automatically verified the results in isolated containers.",
+      "titleLink": "https://mp.weixin.qq.com/s/HueWsGVuJwdnwF_EDDoo7w"
+    },
     {
       "tag": "publication",
       "highlight": true,
